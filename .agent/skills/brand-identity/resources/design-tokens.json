@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "brand_name": "Rajaganapathy",
+    "description": "Monochrome silver-screen palette: Black (#08080A) and White (#F5F5F2) with sparse Cinema Yellow (#F2D024) highlights."
+  },
+  "colors": {
+    "background": "#08080A",
+    "surface": "#111114",
+    "foreground": "#F5F5F2",
+    "muted": "#9898A0",
+    "primary_cta": "#F5F5F2",
+    "highlight_yellow": "#F2D024"
+  },
+  "typography": {
+    "font_family_headings": ["Barlow Condensed", "sans-serif"],
+    "font_family_body": ["Plus Jakarta Sans", "sans-serif"],
+    "font_family_credit": ["Noto Serif", "Times New Roman", "serif"],
+    "font_family_tamil": ["Noto Serif Tamil", "serif"]
+  }
+}

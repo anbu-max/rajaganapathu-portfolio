@@ -1,0 +1,181 @@
+.rotating-text-demo {
+  width: 100%;
+  height: 100%;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+  overflow: hidden;
+  padding: 3rem;
+  color: #fff;
+}
+
+.rotating-text-split {
+  overflow: hidden;
+  padding-bottom: 0.125rem;
+}
+
+.rotating-text-ptag {
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+}
+
+@media (min-width: 640px) {
+  .rotating-text-demo {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    padding: 5rem;
+  }
+
+  .rotating-text-split {
+    padding-bottom: 0.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .rotating-text-demo {
+    font-size: 3rem;
+    line-height: 1;
+    padding: 6rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .rotating-text-demo {
+    color: var(--muted);
+  }
+}
+
+.custom-text-type {
+  font-size: clamp(1.5rem, 4vw, 4rem);
+  font-weight: 700;
+}
+
+.browse-card {
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--transition-base);
+  will-change: transform;
+}
+
+:root[data-theme='light'] .browse-card {
+  background-color: #fff !important;
+  border-color: var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+
+.browse-card-well {
+  position: relative;
+  background-color: #120f17;
+}
+
+:root[data-theme='light'] .browse-card-well {
+  background-color: #ffffff;
+}
+
+.browse-card-well::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 1px solid var(--preview-border);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.browse-card-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.browse-card-empty {
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 70%),
+    linear-gradient(180deg, rgba(168, 85, 247, 0.06), transparent 60%);
+}
+
+.browse-card:active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .browse-card:hover {
+    background-color: var(--surface-ghost);
+    box-shadow:
+      0 4px 26px rgba(168, 85, 247, 0.16),
+      var(--surface-ghost-highlight);
+  }
+
+  .browse-card .browse-card-title {
+    transition: color var(--transition-base);
+  }
+
+  .browse-card:hover .browse-card-title {
+    color: var(--color-accent);
+  }
+
+  .browse-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  :root[data-theme='light'] .browse-card:hover {
+    background-color: #fff !important;
+    border-color: var(--border-primary) !important;
+    box-shadow: 0 8px 24px rgba(24, 24, 27, 0.055) !important;
+  }
+
+  :root[data-theme='light'] .browse-card:active {
+    box-shadow: 0 3px 12px rgba(24, 24, 27, 0.045) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browse-card {
+    transition:
+      background-color var(--transition-base),
+      box-shadow var(--transition-base);
+  }
+
+  .browse-card:active {
+    transform: none;
+  }
+}
+
+[data-scope='menu'][data-part='trigger']:focus-visible {
+  outline: none;
+}
+
+:root[data-input-mode='keyboard'] [data-scope='menu'][data-part='trigger']:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Ark's floating positioner applies `transform: translate3d(var(--x), var(--y), 0)` one
+   frame before it assigns --x / --y. An undefined custom property invalidates the whole
+   transform, so for that frame the panel computes `transform: none` and paints at its
+   container's top-left corner, dragging its shadow across whatever sits there. Any
+   neighbouring element using backdrop-filter can then hold a stale sample of that flash.
+   These fallbacks keep it parked off-screen until real coordinates arrive; the inline
+   values Ark sets afterwards take precedence. */
+[data-scope='select'][data-part='positioner'],
+[data-scope='menu'][data-part='positioner'],
+[data-scope='popover'][data-part='positioner'],
+[data-scope='tooltip'][data-part='positioner'],
+[data-scope='hover-card'][data-part='positioner'],
+[data-scope='combobox'][data-part='positioner'],
+[data-scope='color-picker'][data-part='positioner'] {
+  --x: 0px;
+  --y: -100vh;
+}

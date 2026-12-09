@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.playwright-mcp/
+.env*
+public/Videos/shortflims/
+*.log
+.DS_Store

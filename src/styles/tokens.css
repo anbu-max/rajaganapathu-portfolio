@@ -1,0 +1,32 @@
+:root {
+  /* White Canvas + Black Ink + Sparse Cinema Yellow */
+  --bg-paper: #f7f7f4;
+  --bg-white: #ffffff;
+  --ink-black: #0a0a0c;
+  --ink-muted: #575760;
+  --surface-tint: #ecece6;
+  --highlight-yellow: #f2d024;
+
+  /* Dark Cinema Contrast Acts */
+  --cinema-black: #08080a;
+  --cinema-surface: #121216;
+  --cinema-ivory: #f5f5f2;
+  --cinema-muted: #9898a2;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-credit: 'Noto Serif', 'Times New Roman', Georgia, serif;
+  --font-tamil: 'Noto Serif Tamil', 'Noto Serif', serif;
+
+  /* Motion */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 180ms;
+  --dur-ui: 420ms;
+  --dur-reveal: 900ms;
+
+  /* Layout */
+  --container-max: 1320px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --touch-min: 48px;
+}
