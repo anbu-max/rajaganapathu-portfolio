@@ -8,6 +8,7 @@ import { Icon } from '@iconify/react';
 import CinemaIntro from '@/components/CinemaIntro';
 import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
 import FilmHoverCard from '@/components/FilmHoverCard';
+import TrustMarquee from '@/components/TrustMarquee';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
 import ContactForm from '@/components/ContactForm';
 import Magnet from '@/components/reactbits/Magnet';
@@ -370,29 +371,7 @@ export default function HomePage() {
               </article>
             </div>
 
-            <div className="trust-logos-wrap" aria-label="Screening and Release Partners">
-              <p className="trust-logos-label">SCREENED · RELEASED · RECOGNIZED BY</p>
-              <div className="trust-marquee">
-                <div className="trust-marquee-track">
-                  {[0, 1, 2].map((copy) => (
-                    <div className="trust-marquee-group" key={copy} aria-hidden={copy > 0}>
-                      <div className="trust-marquee-item">
-                        <img src="./images/trust/vr-chennai.webp" alt="VR Chennai Anna Nagar" />
-                      </div>
-                      <div className="trust-marquee-item">
-                        <img src="./images/trust/cinema-calendar.webp" alt="Cinema Calendar" />
-                      </div>
-                      <div className="trust-marquee-item">
-                        <img src="./images/trust/safa.webp" alt="SAFA — SA Film Academy" />
-                      </div>
-                      <div className="trust-marquee-item">
-                        <img src="./images/trust/pure-cinema.webp" alt="Pure Cinema" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <TrustMarquee />
 
             <div className="proof-split">
               <figure className="theater-card gsap-text" style={{ margin: 0 }}>
