@@ -10,7 +10,6 @@ import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
 import FilmHoverCard from '@/components/FilmHoverCard';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
 import ContactForm from '@/components/ContactForm';
-import LogoLoop from '@/components/reactbits/LogoLoop';
 import Magnet from '@/components/reactbits/Magnet';
 import ScrollReveal from '@/components/reactbits/ScrollReveal';
 import { detectCapabilities, type DeviceCapabilities } from '@/engine/motionTier';
@@ -298,12 +297,6 @@ export default function HomePage() {
               <div className="ltr-rail" id="ltr-rail">
                 <div className="ltr-stat">
                   <div className="ltr-num">
-                    <b data-count="24">24</b> <span>hrs</span>
-                  </div>
-                  <div className="ltr-label">Principal Shoot</div>
-                </div>
-                <div className="ltr-stat">
-                  <div className="ltr-num">
                     <b data-count="33237">33,237</b>
                     <span>+</span>
                   </div>
@@ -377,41 +370,28 @@ export default function HomePage() {
               </article>
             </div>
 
-            <div className="trust-logos-wrap gsap-text" aria-label="Screening and Release Partners">
+            <div className="trust-logos-wrap" aria-label="Screening and Release Partners">
               <p className="trust-logos-label">SCREENED · RELEASED · RECOGNIZED BY</p>
-              <LogoLoop
-                logos={[
-                  {
-                    src: './images/trust/vr-chennai.webp',
-                    alt: 'VR Chennai Anna Nagar',
-                    title: 'VR Chennai · Anna Nagar'
-                  },
-                  {
-                    src: './images/trust/cinema-calendar.webp',
-                    alt: 'Cinema Calendar',
-                    title: 'Cinema Calendar'
-                  },
-                  {
-                    src: './images/trust/safa.webp',
-                    alt: 'SAFA — SA Film Academy',
-                    title: 'SAFA · SA Film Academy'
-                  },
-                  {
-                    src: './images/trust/pure-cinema.webp',
-                    alt: 'Pure Cinema',
-                    title: 'Pure Cinema'
-                  }
-                ]}
-                direction="right"
-                speed={65}
-                logoHeight={62}
-                gap={64}
-                pauseOnHover
-                scaleOnHover
-                fadeOut
-                fadeOutColor="#0a0a0c"
-                ariaLabel="Screening, distribution, and competition partners"
-              />
+              <div className="trust-marquee">
+                <div className="trust-marquee-track">
+                  {[0, 1, 2].map((copy) => (
+                    <div className="trust-marquee-group" key={copy} aria-hidden={copy > 0}>
+                      <div className="trust-marquee-item">
+                        <img src="./images/trust/vr-chennai.webp" alt="VR Chennai Anna Nagar" />
+                      </div>
+                      <div className="trust-marquee-item">
+                        <img src="./images/trust/cinema-calendar.webp" alt="Cinema Calendar" />
+                      </div>
+                      <div className="trust-marquee-item">
+                        <img src="./images/trust/safa.webp" alt="SAFA — SA Film Academy" />
+                      </div>
+                      <div className="trust-marquee-item">
+                        <img src="./images/trust/pure-cinema.webp" alt="Pure Cinema" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="proof-split">
