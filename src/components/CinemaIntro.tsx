@@ -18,11 +18,10 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
   const [soundOn, setSoundOn] = useState(true);
   const [clapperActive, setClapperActive] = useState(false);
   const [hideCountdown, setHideCountdown] = useState(false);
-  const [pixelDissolving, setPixelDissolving] = useState(false);
+  const [irisOpening, setIrisOpening] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const dissolveCanvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<(HTMLImageElement | null)[]>([]);
   const clapperStartedRef = useRef(false);
 
@@ -44,10 +43,10 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
     }
   }, [reducedMotion, onHeroReveal]);
 
-  // Stage 1: 1.4s spinning cinema camera lens -> Stage 2: 5..1 countdown
+  // Stage 1: 1.2s spinning camera iris -> Stage 2: 3..2..1 countdown
   useEffect(() => {
     if (phase !== 'spin') return;
-    const t = window.setTimeout(() => setPhase('countdown'), 1400);
+    const t = window.setTimeout(() => setPhase('countdown'), 1200);
     return () => clearTimeout(t);
   }, [phase]);
 
@@ -57,12 +56,12 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
     }
   }, [soundOn]);
 
-  // Stage 2: Start countdown from "5" (1.0s into countdown-6to0.mp4) -> clapper enters at "2" (~4.0s)
+  // Stage 2: Start countdown from "3" (3.0s into countdown-6to0.mp4) -> clapper enters at "2" (~4.15s)
   useEffect(() => {
     if (phase !== 'countdown') return;
     const video = videoRef.current;
     if (video) {
-      video.currentTime = 1.0; // Start directly at 5 (5, 4, 3, 2, 1)
+      video.currentTime = 3.0; // Start directly at 3 (3, 2, 1)
       video.muted = !soundOn;
       void video.play().catch(() => {
         video.muted = true;
@@ -78,16 +77,16 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
     const onTimeUpdate = () => {
       if (!video) return;
       const wholeSec = Math.floor(video.currentTime);
-      if (wholeSec !== lastWholeSec && wholeSec >= 1 && wholeSec <= 5) {
+      if (wholeSec !== lastWholeSec && wholeSec >= 3 && wholeSec <= 5) {
         lastWholeSec = wholeSec;
         soundEngine.playCountdownTick();
       }
-      // Near "2" (~3.9s), bring clapperboard in
-      if (video.currentTime >= 3.9 && !clapperStartedRef.current) {
+      // Near "2" (~4.15s), bring full-screen clapperboard in
+      if (video.currentTime >= 4.15 && !clapperStartedRef.current) {
         clapperStartedRef.current = true;
         setClapperActive(true);
       }
-      // Hold on "1" (~5.25s) until clapper snaps
+      // Hold on "1" (~5.25s) as clapper snaps
       if (video.currentTime >= 5.25) {
         video.pause();
       }
@@ -100,7 +99,7 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, onHeroReveal]);
 
-  // Stage 3: Clapperboard snaps at frame 47 -> "1" fades out -> Pixel-by-Pixel Dissolve reveals Hero
+  // Stage 3: Full-screen Clapperboard -> CLACK at frame 47 -> Cinematic Iris Wipe Reveal
   useEffect(() => {
     if (!clapperActive) return;
     const canvas = canvasRef.current;
@@ -126,10 +125,12 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
         const img = framesRef.current[frameIdx];
         if (img) {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          // Scale slightly (1.08x) and center so the clapperboard fills the screen cleanly
+          const sw = canvas.width * 1.08;
+          const sh = canvas.height * 1.08;
+          ctx.drawImage(img, (canvas.width - sw) / 2, (canvas.height - sh) / 2, sw, sh);
         }
 
-        // Exact CLACK moment: fade out the "1" countdown behind the clapperboard
         if (frameIdx === 47 && !clackPlayed) {
           clackPlayed = true;
           soundEngine.playClapperClack();
@@ -138,8 +139,10 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
 
         frameIdx += 1;
         if (frameIdx >= CLAPPER_FRAMES) {
-          setPixelDissolving(true);
+          // Cinematic Iris Wipe Reveal into Hero
+          setIrisOpening(true);
           onHeroReveal();
+          window.setTimeout(() => setPhase('done'), 1000);
           return;
         }
       }
@@ -150,66 +153,11 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
     return () => cancelAnimationFrame(rafId);
   }, [clapperActive, onHeroReveal]);
 
-  // Stochastic Pixel-by-Pixel Dissolve Transition (erodes dark overlay in shuffled 12x12 pixel blocks)
-  useEffect(() => {
-    if (!pixelDissolving) return;
-    const dCanvas = dissolveCanvasRef.current;
-    const ctx = dCanvas?.getContext('2d');
-    if (!dCanvas || !ctx) {
-      setPhase('done');
-      return;
-    }
-
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    dCanvas.width = w;
-    dCanvas.height = h;
-    ctx.fillStyle = '#0A0A0C';
-    ctx.fillRect(0, 0, w, h);
-
-    const cell = 14;
-    const cols = Math.ceil(w / cell);
-    const rows = Math.ceil(h / cell);
-    const indices = Array.from({ length: cols * rows }, (_, i) => i);
-
-    // Fisher-Yates shuffle for organic pixel-by-pixel erosion
-    for (let i = indices.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = indices[i];
-      indices[i] = indices[j];
-      indices[j] = tmp;
-    }
-
-    let cursor = 0;
-    const total = indices.length;
-    const batchSize = Math.max(1, Math.ceil(total / 42)); // ~700ms pixel dissolve at 60fps
-    let rafId = 0;
-
-    const erode = () => {
-      const end = Math.min(total, cursor + batchSize);
-      for (let i = cursor; i < end; i++) {
-        const idx = indices[i];
-        const x = (idx % cols) * cell;
-        const y = Math.floor(idx / cols) * cell;
-        ctx.clearRect(x, y, cell, cell);
-      }
-      cursor = end;
-      if (cursor >= total) {
-        setPhase('done');
-        return;
-      }
-      rafId = requestAnimationFrame(erode);
-    };
-
-    rafId = requestAnimationFrame(erode);
-    return () => cancelAnimationFrame(rafId);
-  }, [pixelDissolving]);
-
   if (phase === 'done') return null;
 
   return (
     <div
-      className={`cinema-intro ${pixelDissolving ? 'is-transparent-bg' : ''}`}
+      className={`cinema-intro ${irisOpening ? 'is-iris-opening' : ''}`}
       role="dialog"
       aria-label="Director Intro Sequence"
     >
@@ -230,7 +178,7 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
         </button>
       </div>
 
-      {/* Stage 1: Spinning Cinematography Camera Iris (No text) */}
+      {/* Stage 1: Spinning Cinematography Camera Iris */}
       {phase === 'spin' && (
         <div className="intro-fullscreen-stage">
           <div className="intro-camera-spin" aria-hidden="true">
@@ -239,27 +187,20 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
         </div>
       )}
 
-      {/* Stage 2 & 3: 5..1 Countdown -> Clapperboard -> "1" Fades Out -> Pixel Dissolve */}
+      {/* Stage 2 & 3: 3..2..1 Countdown + Edge-to-Edge Full-Screen Clapperboard */}
       {phase === 'countdown' && (
         <div className="intro-fullscreen-stage">
-          {!pixelDissolving && (
-            <>
-              <video
-                ref={videoRef}
-                src="./intro/countdown-6to0.mp4"
-                muted
-                playsInline
-                preload="auto"
-                className={`intro-fullscreen-video ${hideCountdown ? 'is-faded' : ''}`}
-              />
-              <div className={`intro-scrim ${hideCountdown ? 'is-faded' : ''}`} aria-hidden="true" />
-              {clapperActive && (
-                <canvas ref={canvasRef} className="intro-clapper-canvas" aria-hidden="true" />
-              )}
-            </>
-          )}
-          {pixelDissolving && (
-            <canvas ref={dissolveCanvasRef} className="intro-dissolve-canvas" aria-hidden="true" />
+          <video
+            ref={videoRef}
+            src="./intro/countdown-6to0.mp4"
+            muted
+            playsInline
+            preload="auto"
+            className={`intro-fullscreen-video ${hideCountdown ? 'is-faded' : ''}`}
+          />
+          <div className={`intro-scrim ${hideCountdown ? 'is-faded' : ''}`} aria-hidden="true" />
+          {clapperActive && (
+            <canvas ref={canvasRef} className="intro-clapper-canvas" aria-hidden="true" />
           )}
         </div>
       )}
