@@ -61,7 +61,7 @@ export default function FilmHoverCard({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         className="stacked-bg-media stacked-hover-video"
       />
       <div className="stacked-shade" aria-hidden="true" />
