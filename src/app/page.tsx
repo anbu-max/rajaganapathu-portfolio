@@ -11,13 +11,11 @@ import SooraiHoverCard from '@/components/SooraiHoverCard';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
 import ContactForm from '@/components/ContactForm';
 import Magnet from '@/components/reactbits/Magnet';
-import BounceCards from '@/components/reactbits/BounceCards';
 import ScrollReveal from '@/components/reactbits/ScrollReveal';
 import { detectCapabilities, type DeviceCapabilities } from '@/engine/motionTier';
 import { initPointerTilt } from '@/engine/tilt3d';
 import {
   ASSOCIATE_FILM,
-  DIRECTOR_PORTRAITS,
   MAIN_FILM,
   PERSON,
   SECOND_FILM,
@@ -335,6 +333,27 @@ export default function HomePage() {
 
             <div className="laurel-grid">
               <article className="laurel-card gsap-text">
+                <div className="laurel-badge">PVR · NATIONAL COMPETITION</div>
+                <h3 className="laurel-title">Top 10 Qualifier</h3>
+                <p className="muted" style={{ margin: 0 }}>
+                  ~500 films entered · Qualified for Top 10
+                </p>
+              </article>
+              <article className="laurel-card gsap-text">
+                <div className="laurel-badge">PURE CINEMA</div>
+                <h3 className="laurel-title">8th Place</h3>
+                <p className="muted" style={{ margin: 0 }}>
+                  Official Competition Ranking
+                </p>
+              </article>
+              <article className="laurel-card gsap-text">
+                <div className="laurel-badge">MORAIS CINEMATICS · JUL 2025</div>
+                <h3 className="laurel-title">Top 10 Winners</h3>
+                <p className="muted" style={{ margin: 0 }}>
+                  State-Level Short Film Contest · Trichy
+                </p>
+              </article>
+              <article className="laurel-card gsap-text">
                 <div className="laurel-badge">OFFICIAL SCREENING</div>
                 <h3 className="laurel-title">Top 15 Short Films</h3>
                 <p className="muted" style={{ margin: 0 }}>
@@ -355,6 +374,33 @@ export default function HomePage() {
                   Inspired by his short novel · Special Credits
                 </p>
               </article>
+            </div>
+
+            <div className="trust-logos-wrap gsap-text" aria-label="Screening and Release Partners">
+              <p className="trust-logos-label">SCREENED · RELEASED · RECOGNIZED BY</p>
+              <div className="trust-logos-strip">
+                <div className="trust-logo-pill">
+                  <img
+                    src="./images/trust/vr-chennai.webp"
+                    alt="VR Chennai Anna Nagar"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="trust-logo-pill">
+                  <img
+                    src="./images/trust/cinema-calendar.webp"
+                    alt="Cinema Calendar"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="trust-logo-pill">
+                  <img
+                    src="./images/trust/safa.webp"
+                    alt="SAFA — SA Film Academy"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="proof-split">
@@ -471,51 +517,108 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SCENE 4: WHO HE IS (React Bits ScrollReveal + TiltedCard + PixelTransition) */}
+        {/* SCENE 4: WHO HE IS (Asymmetric Editorial Grid + Craft Pillars + Proof Bento) */}
         <section className="scene-who" id="about" aria-label="Who Rajaganapathy Is">
           <div className="wrap">
-            <p className="muted gsap-text" style={{ margin: '0 0 8px' }}>
-              THE FILMMAKER · {PERSON.location.toUpperCase()}
-            </p>
-            <h2 className="display-lg gsap-text">WHO HE IS</h2>
+            <div className="who-grid">
+              <div className="who-copy">
+                <p className="muted gsap-text" style={{ margin: '0 0 8px' }}>
+                  THE FILMMAKER · {PERSON.location.toUpperCase()}
+                </p>
+                <h2 className="display-lg gsap-text">WHO HE IS</h2>
 
-            <div className="copy-narrow" style={{ margin: '14px 0 0' }}>
-              <ScrollReveal
-                mode="scrub"
-                splitBy="words"
-                enableBlur
-                baseOpacity={0.18}
-                blurStrength={4}
-                textClassName="text-[1.08rem] leading-relaxed font-normal text-[#0A0A0C]"
-              >
-                {`“${PERSON.bio}” Born and working in Tamil cinema, Rajaganapathy builds stories with disciplined visual craft—shooting night thrillers in morning light, directing from the final scene in reverse, and wrapping shoots in 24 hours.`}
-              </ScrollReveal>
-            </div>
+                <div className="who-bio">
+                  <ScrollReveal
+                    mode="scrub"
+                    splitBy="words"
+                    enableBlur
+                    baseOpacity={0.22}
+                    blurStrength={4}
+                    containerClassName="who-bio-heading"
+                    textClassName="who-bio-text"
+                  >
+                    {`“${PERSON.bio}” Born and working in Tamil cinema, Rajaganapathy directs character-driven stories with tight production discipline—built for theatrical tension and fast schedules.`}
+                  </ScrollReveal>
+                </div>
 
-            <div
-              className="mt-10 flex justify-center overflow-hidden py-6"
-              style={{ maxWidth: '100%' }}
-            >
-              <BounceCards
-                images={DIRECTOR_PORTRAITS.map((p) => ({
-                  src: p.src,
-                  alt: `Rajaganapathy — ${p.label}`
-                }))}
-                containerWidth={caps?.isMobileViewport ? 340 : 680}
-                containerHeight={caps?.isMobileViewport ? 280 : 380}
-                cardSize={caps?.isMobileViewport ? 140 : 210}
-                spread={caps?.isMobileViewport ? 56 : 108}
-                rotation={7}
-                arc={18}
-                bounciness={0.55}
-                enableHover
-                pushDistance={caps?.isMobileViewport ? 70 : 120}
-                hoverScale={1.12}
-                borderWidth={3}
-                borderColor="#0A0A0C"
-                radius={20}
-                shadow
-              />
+                <div className="craft-pillars gsap-text">
+                  <div className="craft-pillar">
+                    <span className="craft-idx">01</span>
+                    <div>
+                      <strong>Reverse-Order Directing</strong>
+                      <p>Shot <em>Soorai</em> from the climax backward to the opening scene.</p>
+                    </div>
+                  </div>
+                  <div className="craft-pillar">
+                    <span className="craft-idx">02</span>
+                    <div>
+                      <strong>Day-for-Night Craft</strong>
+                      <p>Night-thriller sequences captured in morning light with tight DI grading.</p>
+                    </div>
+                  </div>
+                  <div className="craft-pillar">
+                    <span className="craft-idx">03</span>
+                    <div>
+                      <strong>24-Hour Turnaround</strong>
+                      <p>Principal shoot wrapped in 24 hours with a trusted repeat crew.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="who-actions gsap-text">
+                  <Magnet padding={40} magnetStrength={0.35}>
+                    <a className="btn-primary" href="#contact">
+                      Work with Rajaganapathy ↗
+                    </a>
+                  </Magnet>
+                  <a
+                    className="who-ig-link"
+                    href={PERSON.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon icon="mdi:instagram" width={18} height={18} />
+                    <span>{PERSON.instagramHandle}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="who-bento gsap-text" aria-label="Director portraits and award moments">
+                <figure className="who-bento-card">
+                  <img
+                    src="./images/portraits/morais-award.webp"
+                    alt="Rajaganapathy holding Morais Cinematics Top 10 Winners award in July 2025"
+                    loading="lazy"
+                  />
+                  <figcaption className="who-bento-cap">
+                    Morais Cinematics · Top 10 Winner (2025)
+                  </figcaption>
+                </figure>
+                <figure className="who-bento-card">
+                  <img
+                    src="./images/portraits/iconic.webp"
+                    alt="Rajaganapathy — Director Portrait"
+                    loading="lazy"
+                  />
+                  <figcaption className="who-bento-cap">Director · Chennai</figcaption>
+                </figure>
+                <figure className="who-bento-card">
+                  <img
+                    src="./images/portraits/autho.webp"
+                    alt="Rajaganapathy speaking at film screening Q&A"
+                    loading="lazy"
+                  />
+                  <figcaption className="who-bento-cap">Screening &amp; Q&amp;A</figcaption>
+                </figure>
+                <figure className="who-bento-card">
+                  <img
+                    src="./images/portraits/director.webp"
+                    alt="Rajaganapathy — On Set"
+                    loading="lazy"
+                  />
+                  <figcaption className="who-bento-cap">On Set · Tamil Cinema</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </section>
