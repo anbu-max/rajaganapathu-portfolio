@@ -7,9 +7,10 @@ import Lenis from 'lenis';
 import { Icon } from '@iconify/react';
 import CinemaIntro from '@/components/CinemaIntro';
 import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
-import SooraiHoverCard from '@/components/SooraiHoverCard';
+import FilmHoverCard from '@/components/FilmHoverCard';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
 import ContactForm from '@/components/ContactForm';
+import LogoLoop from '@/components/reactbits/LogoLoop';
 import Magnet from '@/components/reactbits/Magnet';
 import ScrollReveal from '@/components/reactbits/ScrollReveal';
 import { detectCapabilities, type DeviceCapabilities } from '@/engine/motionTier';
@@ -378,29 +379,39 @@ export default function HomePage() {
 
             <div className="trust-logos-wrap gsap-text" aria-label="Screening and Release Partners">
               <p className="trust-logos-label">SCREENED · RELEASED · RECOGNIZED BY</p>
-              <div className="trust-logos-strip">
-                <div className="trust-logo-pill">
-                  <img
-                    src="./images/trust/vr-chennai.webp"
-                    alt="VR Chennai Anna Nagar"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="trust-logo-pill">
-                  <img
-                    src="./images/trust/cinema-calendar.webp"
-                    alt="Cinema Calendar"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="trust-logo-pill">
-                  <img
-                    src="./images/trust/safa.webp"
-                    alt="SAFA — SA Film Academy"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
+              <LogoLoop
+                logos={[
+                  {
+                    src: './images/trust/vr-chennai.webp',
+                    alt: 'VR Chennai Anna Nagar',
+                    title: 'VR Chennai · Anna Nagar'
+                  },
+                  {
+                    src: './images/trust/cinema-calendar.webp',
+                    alt: 'Cinema Calendar',
+                    title: 'Cinema Calendar'
+                  },
+                  {
+                    src: './images/trust/safa.webp',
+                    alt: 'SAFA — SA Film Academy',
+                    title: 'SAFA · SA Film Academy'
+                  },
+                  {
+                    src: './images/trust/pure-cinema.webp',
+                    alt: 'Pure Cinema',
+                    title: 'Pure Cinema'
+                  }
+                ]}
+                direction="right"
+                speed={65}
+                logoHeight={62}
+                gap={64}
+                pauseOnHover
+                scaleOnHover
+                fadeOut
+                fadeOutColor="#0a0a0c"
+                ariaLabel="Screening, distribution, and competition partners"
+              />
             </div>
 
             <div className="proof-split">
@@ -439,80 +450,40 @@ export default function HomePage() {
             <h2 className="display-lg gsap-text">FILMS</h2>
 
             <div className="film-stack">
-              {/* CARD 1: SOORAI (Full-bleed image, immediate hover-to-play, bottom shade + Play) */}
-              <SooraiHoverCard />
+              <FilmHoverCard
+                stackIndex={0}
+                posterSrc="./posters/soorai-bw-poster.webp"
+                posterAlt="Soorai poster"
+                videoSrc="./videos/soorai-hover-edit.mp4"
+                kicker="01 · DIRECTED BY RAJAGANAPATHY · 33,237+ VIEWS · 6.8M+ IG VIEWS"
+                title={MAIN_FILM.title}
+                tamilTitle={MAIN_FILM.tamilTitle}
+                description="Shot in reverse order starting from the final scene, with every night scene filmed in morning light—completed in 24 hours."
+                href={MAIN_FILM.youtubeUrl}
+              />
 
-              {/* CARD 2: SALAIYORA SIRUVAN */}
-              <article
-                className="stacked-card"
-                style={{ ['--stack-idx' as string]: 1 }}
-              >
-                <img
-                  src="./posters/soorai-dawn.webp"
-                  alt="Salaiyora Siruvan visual frame"
-                  className="stacked-bg-media"
-                  loading="lazy"
-                />
-                <div className="stacked-shade" aria-hidden="true" />
-                <div className="stacked-content">
-                  <div>
-                    <p className="stacked-kicker">02 · DIRECTED · SHOT ON NIKON Z50</p>
-                    <h3 className="display-lg">{SECOND_FILM.title}</h3>
-                    <p className="copy-narrow stacked-desc">
-                      A contrasting, human story about a child exploring society, environment, and
-                      the world around them.
-                    </p>
-                  </div>
-                  <a
-                    className="btn-primary-light"
-                    href={SECOND_FILM.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon icon="mdi:play" width={20} height={20} />
-                    <span>Play</span>
-                  </a>
-                </div>
-              </article>
+              <FilmHoverCard
+                stackIndex={1}
+                posterSrc="./posters/salai-poster.webp"
+                posterAlt="Salaiyora Siruvan visual frame"
+                videoSrc="./videos/salai-hover-edit.mp4"
+                kicker="02 · DIRECTED · SHOT ON NIKON Z50"
+                title={SECOND_FILM.title}
+                description="A contrasting, human story about a child exploring society, environment, and the world around them."
+                href={SECOND_FILM.instagramUrl}
+              />
 
-              {/* CARD 3: JANNALKAARAN (Assistant / Associate Director) */}
-              <article
-                className="stacked-card"
-                style={{ ['--stack-idx' as string]: 2 }}
-              >
-                <img
-                  src="./posters/soorai-night.webp"
-                  alt="Jannalkaaran visual mood"
-                  className="stacked-bg-media"
-                  loading="lazy"
-                />
-                <div className="stacked-shade" aria-hidden="true" />
-                <div className="stacked-content">
-                  <div>
-                    <p className="stacked-kicker">
-                      03 · {ASSOCIATE_FILM.role.toUpperCase()} · 8,866+ VIEWS
-                    </p>
-                    <h3 className="display-lg">
-                      {ASSOCIATE_FILM.title}{' '}
-                      <span className="tamil-title" style={{ fontSize: '0.72em' }}>
-                        ({ASSOCIATE_FILM.tamilTitle})
-                      </span>
-                    </h3>
-                    <p className="copy-narrow stacked-desc">
-                      {ASSOCIATE_FILM.logline} Released on {ASSOCIATE_FILM.channel}.
-                    </p>
-                  </div>
-                  <a
-                    className="btn-primary-light"
-                    href={ASSOCIATE_FILM.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon icon="mdi:play" width={20} height={20} />
-                    <span>Play</span>
-                  </a>
-                </div>
-              </article>
+              <FilmHoverCard
+                stackIndex={2}
+                posterSrc="./posters/jannalkaaran-poster.webp"
+                posterAlt="Jannalkaaran visual mood"
+                videoSrc="./videos/jannalkaaran-hover-edit.mp4"
+                kicker={`03 · ${ASSOCIATE_FILM.role.toUpperCase()} · 8,866+ VIEWS`}
+                title={ASSOCIATE_FILM.title}
+                tamilTitle={ASSOCIATE_FILM.tamilTitle}
+                description={`${ASSOCIATE_FILM.logline} Released on ${ASSOCIATE_FILM.channel}.`}
+                href={ASSOCIATE_FILM.youtubeUrl}
+              />
             </div>
           </div>
         </section>
