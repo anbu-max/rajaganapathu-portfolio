@@ -9,6 +9,7 @@ import CinemaIntro from '@/components/CinemaIntro';
 import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
 import SooraiHoverCard from '@/components/SooraiHoverCard';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
+import ContactForm from '@/components/ContactForm';
 import Magnet from '@/components/reactbits/Magnet';
 import BounceCards from '@/components/reactbits/BounceCards';
 import ScrollReveal from '@/components/reactbits/ScrollReveal';
@@ -551,10 +552,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SCENE 6: COMPACT EDITORIAL CONTACT FOOTER */}
+        {/* SCENE 6: CONTACT FORM + COMPACT EDITORIAL FOOTER */}
         <footer className="retro-footer" id="contact" aria-label="Contact and Socials">
           <div className="wrap">
-            <div className="footer-top">
+            <ContactForm />
+
+            <div className="footer-top" style={{ marginTop: '36px' }}>
               <div>
                 <p
                   className="muted"
