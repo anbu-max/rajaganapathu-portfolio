@@ -6,7 +6,7 @@ import Magnet from '@/components/reactbits/Magnet';
 import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
 import { PERSON, WHATSAPP_DIRECT_URL } from '@/data/portfolio';
 
-const TOTAL_FRAMES = 168;
+const TOTAL_FRAMES = 240;
 
 interface HeroScrollSequenceProps {
   threeEnabled: boolean;
@@ -191,10 +191,11 @@ export default function HeroScrollSequence({
     };
   }, [isMobile]);
 
-  const beat0Opacity = beatOpacity(progress, 0, 0.22);
-  const beat1Opacity = beatOpacity(progress, 0.24, 0.48);
-  const beat2Opacity = beatOpacity(progress, 0.5, 0.76);
-  const beat3Opacity = beatOpacity(progress, 0.78, 1, true);
+  const beat0Opacity = beatOpacity(progress, 0, 0.18);
+  const beat1Opacity = beatOpacity(progress, 0.2, 0.42);
+  const beat2Opacity = beatOpacity(progress, 0.44, 0.66);
+  const beat3Opacity = beatOpacity(progress, 0.68, 0.84);
+  const beat4Opacity = beatOpacity(progress, 0.85, 1, true);
 
   return (
     <div className="hero-scroll-runway" ref={runwayRef}>
@@ -259,19 +260,35 @@ export default function HeroScrollSequence({
           </p>
         </div>
 
-        {/* BEAT 3 (78% - 100%): Final Backlit "R" Profile Hold */}
+        {/* BEAT 3 (68% - 84%): Backlit "R" Profile */}
         <div
-          className="hero-beat hero-beat-bottom-left"
+          className="hero-beat hero-beat-left"
           style={{
             opacity: beat3Opacity,
             transform: `translate3d(0, ${(1 - beat3Opacity) * 16}px, 0)`,
-            pointerEvents: beat3Opacity > 0.25 ? 'auto' : 'none'
+            pointerEvents: 'none'
+          }}
+        >
+          <span className="hero-beat-kicker">03 · CRAFTED FOR CINEMA</span>
+          <h2 className="hero-beat-display">WRITER &amp; DIRECTOR</h2>
+          <p className="hero-beat-copy">
+            Built for audiences who still clap in the dark—and producers who back conviction.
+          </p>
+        </div>
+
+        {/* BEAT 4 (85% - 100%): Final Wide-Angle "DIRECTOR" Hold */}
+        <div
+          className="hero-beat hero-beat-bottom-left"
+          style={{
+            opacity: beat4Opacity,
+            transform: `translate3d(0, ${(1 - beat4Opacity) * 16}px, 0)`,
+            pointerEvents: beat4Opacity > 0.25 ? 'auto' : 'none'
           }}
         >
           <span className="hero-beat-kicker">TAMIL CINEMA · FEATURE ASPIRANT</span>
           <h2 className="hero-beat-display">{PERSON.name}</h2>
           <p className="hero-beat-copy">
-            Built for audiences who still clap in the dark—and producers who back conviction.
+            Open to direct a film, write stories that make people talk, and build with your team.
           </p>
           <div className="hero-actions" style={{ marginTop: 18 }}>
             <Magnet padding={40} magnetStrength={4}>
