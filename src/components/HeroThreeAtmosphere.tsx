@@ -8,8 +8,8 @@ interface Props {
 }
 
 /**
- * Lightweight Three.js 3D cinema wireframe + monochrome/yellow particle depth
- * rendered behind the white-canvas Hero section.
+ * Lightweight Three.js 3D cinematography rig: dual anamorphic lens rings,
+ * 35mm aperture reticle frame, and warm gold/ivory depth particles.
  */
 export default function HeroThreeAtmosphere({ enabled }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,18 +23,20 @@ export default function HeroThreeAtmosphere({ enabled }: Props) {
     let pMat: THREE.PointsMaterial | null = null;
     let ringGeo: THREE.TorusGeometry | null = null;
     let ringMat: THREE.MeshBasicMaterial | null = null;
+    let innerGeo: THREE.TorusGeometry | null = null;
+    let innerMat: THREE.MeshBasicMaterial | null = null;
     let rafId = 0;
     let isVisible = true;
 
     try {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(
-        50,
+        48,
         container.clientWidth / Math.max(1, container.clientHeight),
         0.1,
         100
       );
-      camera.position.z = 7;
+      camera.position.z = 7.5;
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -45,28 +47,40 @@ export default function HeroThreeAtmosphere({ enabled }: Props) {
       renderer.setSize(container.clientWidth, container.clientHeight);
       container.appendChild(renderer.domElement);
 
-      // Architectural 3D cinema lens ring in subtle ink/yellow
-      ringGeo = new THREE.TorusGeometry(2.6, 0.012, 16, 100);
+      // Outer 3D anamorphic cinema lens ring (subtle warm gold)
+      ringGeo = new THREE.TorusGeometry(2.75, 0.012, 16, 110);
       ringMat = new THREE.MeshBasicMaterial({
-        color: '#0A0A0C',
+        color: '#F2D024',
         transparent: true,
-        opacity: 0.14
+        opacity: 0.24
       });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.position.set(1.6, 0.1, -1.5);
-      scene.add(ring);
+      const outerRing = new THREE.Mesh(ringGeo, ringMat);
+      outerRing.position.set(0, 0, -1.2);
+      scene.add(outerRing);
 
-      const count = 90;
+      // Inner tilted aperture ring (ivory white)
+      innerGeo = new THREE.TorusGeometry(2.05, 0.008, 12, 90);
+      innerMat = new THREE.MeshBasicMaterial({
+        color: '#F5F5F2',
+        transparent: true,
+        opacity: 0.16
+      });
+      const innerRing = new THREE.Mesh(innerGeo, innerMat);
+      innerRing.position.set(0, 0, -0.6);
+      scene.add(innerRing);
+
+      // Floating cinema dust motes (warm gold + ivory)
+      const count = 85;
       const positions = new Float32Array(count * 3);
       const colors = new Float32Array(count * 3);
-      const blackInk = new THREE.Color('#0A0A0C');
+      const ivory = new THREE.Color('#F5F5F2');
       const yellow = new THREE.Color('#F2D024');
 
       for (let i = 0; i < count; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 14;
         positions[i * 3 + 1] = (Math.random() - 0.5) * 8;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 6;
-        const c = i % 5 === 0 ? yellow : blackInk;
+        const c = i % 3 === 0 ? yellow : ivory;
         colors[i * 3] = c.r;
         colors[i * 3 + 1] = c.g;
         colors[i * 3 + 2] = c.b;
@@ -77,10 +91,10 @@ export default function HeroThreeAtmosphere({ enabled }: Props) {
       pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
       pMat = new THREE.PointsMaterial({
-        size: 0.055,
+        size: 0.05,
         vertexColors: true,
         transparent: true,
-        opacity: 0.35
+        opacity: 0.42
       });
 
       const points = new THREE.Points(pGeo, pMat);
@@ -118,8 +132,11 @@ export default function HeroThreeAtmosphere({ enabled }: Props) {
         const t = clock.getElapsedTime();
         points.rotation.y = t * 0.025 + mouseX * 0.35;
         points.rotation.x = Math.sin(t * 0.14) * 0.04 - mouseY * 0.25;
-        ring.rotation.x = 0.35 + mouseY * 0.5;
-        ring.rotation.y = t * 0.12 + mouseX * 0.5;
+        outerRing.rotation.z = t * 0.08;
+        outerRing.rotation.x = 0.28 + Math.sin(t * 0.25) * 0.08 + mouseY * 0.25;
+        outerRing.rotation.y = mouseX * 0.28;
+        innerRing.rotation.z = -t * 0.11;
+        innerRing.rotation.y = -0.22 + Math.cos(t * 0.22) * 0.08 - mouseX * 0.2;
         renderer.render(scene, camera);
       };
       animate();
@@ -133,8 +150,10 @@ export default function HeroThreeAtmosphere({ enabled }: Props) {
         pMat?.dispose();
         ringGeo?.dispose();
         ringMat?.dispose();
+        innerGeo?.dispose();
+        innerMat?.dispose();
         renderer?.dispose();
-        if (renderer?.domElement.parentNode === container) {
+        if (renderer?.domElement && renderer.domElement.parentNode === container) {
           container.removeChild(renderer.domElement);
         }
       };
@@ -143,11 +162,5 @@ export default function HeroThreeAtmosphere({ enabled }: Props) {
     }
   }, [enabled]);
 
-  return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[1]"
-    />
-  );
+  return <div ref={containerRef} className="hero-three-canvas" aria-hidden="true" />;
 }

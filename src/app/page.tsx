@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { Icon } from '@iconify/react';
 import CinemaIntro from '@/components/CinemaIntro';
-import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
+import HeroScrollSequence from '@/components/HeroScrollSequence';
 import FilmHoverCard from '@/components/FilmHoverCard';
 import TrustMarquee from '@/components/TrustMarquee';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
@@ -216,77 +216,48 @@ export default function HomePage() {
       </div>
 
       <main id="app">
-        {/* SCENE 1: EDITORIAL HERO + 3D GLASSES DIRECTOR EMBLEM */}
+        {/* SCENE 1: SCROLL-SCRUBBED CINEMA HERO (168 Frames + Three.js Rig + React Bits) */}
         <section className="scene-hero" id="top" aria-label="Introduction">
-          <HeroThreeAtmosphere enabled={Boolean(caps && caps.tier < 3)} />
+          <header className="hero-nav-floating">
+            <div className="wrap hero-nav">
+              {/* Minimalist 3D-shaded Director Face Wearing Glasses Emblem */}
+              <a href="#top" aria-label="Rajaganapathy Home" style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="26" cy="26" r="19" fill="#F2D024" />
+                  <circle cx="23" cy="23" r="19" fill="#0A0A0C" stroke="#F5F5F2" strokeWidth="1.5" />
+                  <path d="M13 20c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="#F7F7F4" strokeWidth="2" strokeLinecap="round" />
+                  <rect x="13" y="20" width="8.5" height="6" rx="1.8" stroke="#F2D024" strokeWidth="2" fill="#18181C" />
+                  <rect x="24.5" y="20" width="8.5" height="6" rx="1.8" stroke="#F2D024" strokeWidth="2" fill="#18181C" />
+                  <line x1="21.5" y1="22.5" x2="24.5" y2="22.5" stroke="#F2D024" strokeWidth="2" />
+                  <path d="M16 30c2.2 3.2 11.8 3.2 14 0" stroke="#F7F7F4" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </a>
 
-          <header className="wrap hero-nav">
-            {/* Minimalist 3D-shaded Director Face Wearing Glasses Emblem */}
-            <a href="#top" aria-label="Rajaganapathy Home" style={{ display: 'inline-flex', alignItems: 'center' }}>
-              <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <circle cx="26" cy="26" r="19" fill="#F2D024" />
-                <circle cx="23" cy="23" r="19" fill="#0A0A0C" stroke="#0A0A0C" strokeWidth="2" />
-                <path d="M13 20c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="#F7F7F4" strokeWidth="2" strokeLinecap="round" />
-                <rect x="13" y="20" width="8.5" height="6" rx="1.8" stroke="#F2D024" strokeWidth="2" fill="#18181C" />
-                <rect x="24.5" y="20" width="8.5" height="6" rx="1.8" stroke="#F2D024" strokeWidth="2" fill="#18181C" />
-                <line x1="21.5" y1="22.5" x2="24.5" y2="22.5" stroke="#F2D024" strokeWidth="2" />
-                <path d="M16 30c2.2 3.2 11.8 3.2 14 0" stroke="#F7F7F4" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </a>
+              <nav className="nav-links" aria-label="Primary">
+                <a href="#achievements">Achievements</a>
+                <a href="#films">Films</a>
+                <a href="#about">About</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+              </nav>
 
-            <nav className="nav-links" aria-label="Primary">
-              <a href="#achievements">Achievements</a>
-              <a href="#films">Films</a>
-              <a href="#about">About</a>
-              <a href="#reviews">Reviews</a>
-              <a href="#contact">Contact</a>
-            </nav>
-
-            <button
-              className="hamburger-btn"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={drawerOpen}
-              aria-controls="mobile-drawer"
-            >
-              <Icon icon="mdi:menu" width={24} height={24} />
-            </button>
+              <button
+                className="hamburger-btn"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={drawerOpen}
+                aria-controls="mobile-drawer"
+              >
+                <Icon icon="mdi:menu" width={24} height={24} />
+              </button>
+            </div>
           </header>
 
-          <div className="wrap hero-stage">
-            <div className="hero-portrait-frame" id="hero-tilt">
-              <img
-                src="./images/portraits/iconic.webp"
-                alt="Portrait of Tamil filmmaker Rajaganapathy"
-                width={466}
-                height={686}
-              />
-            </div>
-
-            <div className="hero-copy">
-              <span className="hero-tag">{PERSON.role}</span>
-              <h1 className="display-xl">{PERSON.name}</h1>
-              <p className="hero-sub">
-                Writing and directing grounded Tamil cinema from Chennai—turning tight 24-hour
-                production schedules into sharp, unforgettable stories.
-              </p>
-              <div className="hero-actions">
-                <Magnet padding={40} magnetStrength={4}>
-                  <a className="btn-primary" href="#films">
-                    Explore His Films ↓
-                  </a>
-                </Magnet>
-                <a
-                  className="btn-outline"
-                  href={WHATSAPP_DIRECT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Book a Shoot ↗
-                </a>
-              </div>
-            </div>
-          </div>
+          <HeroScrollSequence
+            threeEnabled={Boolean(caps && !caps.saveData)}
+            isMobile={Boolean(caps?.isMobileViewport)}
+            reducedMotion={Boolean(caps?.reducedMotion)}
+          />
         </section>
 
         {/* SCENE 2: WHAT HE HAS DONE (Animated Numbers + Laurels + Theater) */}
