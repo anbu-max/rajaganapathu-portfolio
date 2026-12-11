@@ -394,7 +394,7 @@ export default function HomePage() {
                 stackIndex={0}
                 posterSrc="./posters/soorai-bw-poster.webp"
                 posterAlt="Soorai poster"
-                videoSrc="./videos/soorai-hover-edit.mp4"
+                videoSrc="./Videos/soorai-hover-edit.mp4"
                 kicker="01 · DIRECTED BY RAJAGANAPATHY · 33,237+ YT VIEWS · 6.8M+ IG VIEWS"
                 title={MAIN_FILM.title}
                 tamilTitle={MAIN_FILM.tamilTitle}
@@ -406,7 +406,7 @@ export default function HomePage() {
                 stackIndex={1}
                 posterSrc="./posters/salai-poster.webp"
                 posterAlt="Salaiyora Siruvan visual frame"
-                videoSrc="./videos/salai-hover-edit.mp4"
+                videoSrc="./Videos/salai-hover-edit.mp4"
                 kicker="02 · DIRECTED BY RAJAGANAPATHY"
                 title={SECOND_FILM.title}
                 description="A quiet story about a street kid trying to survive and make sense of the world around him."
@@ -417,7 +417,7 @@ export default function HomePage() {
                 stackIndex={2}
                 posterSrc="./posters/jannalkaaran-poster.webp"
                 posterAlt="Jannalkaaran visual mood"
-                videoSrc="./videos/jannalkaaran-hover-edit.mp4"
+                videoSrc="./Videos/jannalkaaran-hover-edit.mp4"
                 kicker={`03 · ${ASSOCIATE_FILM.role.toUpperCase()} · 8,866+ VIEWS`}
                 title={ASSOCIATE_FILM.title}
                 tamilTitle={ASSOCIATE_FILM.tamilTitle}

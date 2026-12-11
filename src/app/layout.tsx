@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Rajaganapathy — Tamil Filmmaker & Director',
+  metadataBase: new URL('https://rajaganapathy.vercel.app'),
+  title: 'Rajaganapathy | Tamil Writer & Director',
   description:
     'Portfolio of Tamil filmmaker Rajaganapathy. Director of Soorai (2025, shot in reverse order in 24 hours), Salaiyora Siruvan, and Associate Director on Jannalkaaran.',
   openGraph: {

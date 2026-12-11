@@ -6,3 +6,5 @@ out/
 public/Videos/shortflims/
 *.log
 .DS_Store
+
+raw-assets/
