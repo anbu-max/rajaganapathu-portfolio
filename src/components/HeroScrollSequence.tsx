@@ -7,7 +7,6 @@ import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
 import { PERSON, WHATSAPP_DIRECT_URL } from '@/data/portfolio';
 
 const TOTAL_FRAMES = 168;
-const INITIAL_PRELOAD = 12;
 
 interface HeroScrollSequenceProps {
   threeEnabled: boolean;
@@ -23,22 +22,19 @@ function getFrameUrl(index: number, isMobile: boolean): string {
 
 function beatOpacity(p: number, start: number, end: number, holdEnd = false): number {
   if (p < start || (p > end && !holdEnd)) return 0;
-  const fadeInEnd = start + 0.06;
-  const fadeOutStart = end - 0.06;
-  if (p < fadeInEnd) return Math.min(1, Math.max(0, (p - start) / 0.06));
-  if (!holdEnd && p > fadeOutStart) return Math.min(1, Math.max(0, (end - p) / 0.06));
+  const fade = 0.055;
+  if (p < start + fade) return Math.min(1, Math.max(0, (p - start) / fade));
+  if (!holdEnd && p > end - fade) return Math.min(1, Math.max(0, (end - p) / fade));
   return 1;
 }
 
 export default function HeroScrollSequence({
   threeEnabled,
-  isMobile,
-  reducedMotion
+  isMobile
 }: HeroScrollSequenceProps) {
   const runwayRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [progress, setProgress] = useState(0);
-  const [frameNum, setFrameNum] = useState(1);
 
   useEffect(() => {
     const runway = runwayRef.current;
@@ -50,7 +46,7 @@ export default function HeroScrollSequence({
     const frames: Array<ImageBitmap | HTMLImageElement | null> = new Array(TOTAL_FRAMES).fill(null);
     const loading = new Set<number>();
     let targetProgress = 0;
-    let currentProgress = targetProgress;
+    let currentProgress = 0;
     let lastDrawnIndex = -1;
     let isVisible = true;
     let disposed = false;
@@ -119,37 +115,25 @@ export default function HeroScrollSequence({
       }
     };
 
-    // Preload initial 12 frames + final hold frame immediately
-    for (let i = 0; i < INITIAL_PRELOAD; i++) void loadFrame(i);
+    // Immediately preload key stride frames + first 16 frames, then stream all 168 frames in fast parallel batches
+    for (let i = 0; i < 16; i++) void loadFrame(i);
+    for (let i = 16; i < TOTAL_FRAMES; i += 8) void loadFrame(i);
     void loadFrame(TOTAL_FRAMES - 1);
 
-    // Stream remaining frames in idle batches
-    let nextStreamIdx = INITIAL_PRELOAD;
-    let idleTimer = 0;
-    const streamNextBatch = () => {
-      if (disposed || nextStreamIdx >= TOTAL_FRAMES) return;
-      const batchEnd = Math.min(TOTAL_FRAMES, nextStreamIdx + 6);
-      for (let i = nextStreamIdx; i < batchEnd; i++) {
-        void loadFrame(i);
-      }
-      nextStreamIdx = batchEnd;
-      if (nextStreamIdx < TOTAL_FRAMES) {
-        idleTimer = window.setTimeout(streamNextBatch, 75);
+    let nextIdx = 16;
+    const pumpQueue = async () => {
+      while (!disposed && nextIdx < TOTAL_FRAMES) {
+        const batch: Promise<void>[] = [];
+        for (let b = 0; b < 12 && nextIdx < TOTAL_FRAMES; b++, nextIdx++) {
+          batch.push(loadFrame(nextIdx));
+        }
+        await Promise.all(batch);
       }
     };
-    idleTimer = window.setTimeout(streamNextBatch, 180);
-
-    const onScroll = () => {
-      const rect = runway.getBoundingClientRect();
-      const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
-      const raw = -rect.top / scrollable;
-      targetProgress = Math.min(1, Math.max(0, raw));
-    };
+    void pumpQueue();
 
     sizeCanvas();
-    onScroll();
     window.addEventListener('resize', sizeCanvas, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -163,24 +147,32 @@ export default function HeroScrollSequence({
       rafId = requestAnimationFrame(renderLoop);
       if (!isVisible || disposed) return;
 
-      currentProgress += (targetProgress - currentProgress) * 0.15;
-      const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(currentProgress * (TOTAL_FRAMES - 1))));
+      // Poll rect every frame so Lenis, trackpad, wheel, and touch scroll stay 100% synced
+      const rect = runway.getBoundingClientRect();
+      const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+      const raw = -rect.top / scrollable;
+      targetProgress = Math.min(1, Math.max(0, raw));
 
-      if (idx !== lastDrawnIndex) {
+      currentProgress += (targetProgress - currentProgress) * 0.16;
+      const idx = Math.min(
+        TOTAL_FRAMES - 1,
+        Math.max(0, Math.round(currentProgress * (TOTAL_FRAMES - 1)))
+      );
+
+      if (idx !== lastDrawnIndex || Math.abs(targetProgress - currentProgress) > 0.002) {
         let source = frames[idx];
         if (!source) {
           void loadFrame(idx);
-          for (let offset = 1; offset < 12; offset++) {
+          for (let offset = 1; offset < 24; offset++) {
             source = frames[idx - offset] || frames[idx + offset] || null;
             if (source) break;
           }
         }
-        if (source) {
+        if (source && idx !== lastDrawnIndex) {
           drawCover(source);
           lastDrawnIndex = idx;
-          setFrameNum(idx + 1);
-          setProgress(currentProgress);
         }
+        setProgress(currentProgress);
       }
     };
 
@@ -189,9 +181,7 @@ export default function HeroScrollSequence({
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
-      window.clearTimeout(idleTimer);
       window.removeEventListener('resize', sizeCanvas);
-      window.removeEventListener('scroll', onScroll);
       io.disconnect();
       for (const f of frames) {
         if (f && 'close' in f && typeof f.close === 'function') {
@@ -199,110 +189,89 @@ export default function HeroScrollSequence({
         }
       }
     };
-  }, [isMobile, reducedMotion]);
+  }, [isMobile]);
 
-  const beat0Opacity = beatOpacity(progress, 0, 0.24);
-  const beat1Opacity = beatOpacity(progress, 0.25, 0.52);
-  const beat2Opacity = beatOpacity(progress, 0.53, 0.78);
-  const beat3Opacity = beatOpacity(progress, 0.79, 1, true);
-
-  const tiltX = (0.5 - progress) * 2.2;
-  const tiltY = Math.sin(progress * Math.PI) * 2.4;
+  const beat0Opacity = beatOpacity(progress, 0, 0.22);
+  const beat1Opacity = beatOpacity(progress, 0.24, 0.48);
+  const beat2Opacity = beatOpacity(progress, 0.5, 0.76);
+  const beat3Opacity = beatOpacity(progress, 0.78, 1, true);
 
   return (
     <div className="hero-scroll-runway" ref={runwayRef}>
       <div className="hero-scroll-sticky">
-        <div
-          className="hero-canvas-stage"
-          style={{
-            transform: `perspective(1200px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`
-          }}
-        >
+        <div className="hero-canvas-stage">
           <canvas
             ref={canvasRef}
             className="hero-sequence-canvas"
-            aria-label="Cinematic scroll sequence of director Rajaganapathy"
+            aria-label="Cinematic scroll sequence of aspiring director Rajaganapathy"
           />
           <div className="hero-cinema-vignette" aria-hidden="true" />
           <HeroThreeAtmosphere enabled={threeEnabled} />
         </div>
 
-        {/* Subtle Cinema Viewfinder HUD */}
-        <div className="hero-hud-bar" aria-hidden="true">
-          <span className="hero-hud-tag">35MM · REEL 01</span>
-          <div className="hero-hud-track">
-            <div className="hero-hud-fill" style={{ width: `${Math.round(progress * 100)}%` }} />
-          </div>
-          <span className="hero-hud-frame">
-            {String(frameNum).padStart(3, '0')} / {TOTAL_FRAMES}
-          </span>
-        </div>
-
-        {/* BEAT 0 (0% - 24%): Void & Door Split */}
+        {/* BEAT 0 (0% - 22%): Opening Door Void */}
         <div
           className="hero-beat hero-beat-center"
           style={{
             opacity: beat0Opacity,
-            transform: `translate3d(0, ${(1 - beat0Opacity) * 18}px, 0)`,
+            transform: `translate3d(0, ${(1 - beat0Opacity) * 16}px, 0)`,
             pointerEvents: beat0Opacity > 0.2 ? 'auto' : 'none'
           }}
         >
-          <span className="hero-beat-kicker">{PERSON.role} · CHENNAI</span>
+          <span className="hero-beat-kicker">ASPIRING DIRECTOR · CHENNAI</span>
           <h1 className="hero-beat-title">{PERSON.name}</h1>
-          <p className="hero-beat-sub">
-            Stories forged in 24 hours. Crafted for the big screen.
-          </p>
+          <p className="hero-beat-sub">Crafted for the big screen.</p>
           <div className="hero-scroll-cue">
             <Icon icon="mdi:arrow-down" width={18} height={18} />
-            <span>Scroll to enter the frame</span>
+            <span>Scroll to explore</span>
           </div>
         </div>
 
-        {/* BEAT 1 (25% - 52%): Silhouette Entrance */}
+        {/* BEAT 1 (24% - 48%): Stepping Through the Light */}
         <div
           className="hero-beat hero-beat-left"
           style={{
             opacity: beat1Opacity,
-            transform: `translate3d(0, ${(1 - beat1Opacity) * 20}px, 0)`,
+            transform: `translate3d(0, ${(1 - beat1Opacity) * 18}px, 0)`,
             pointerEvents: 'none'
           }}
         >
-          <span className="hero-beat-kicker">01 · DISCIPLINE</span>
-          <h2 className="hero-beat-display">24-HOUR SHOOTS</h2>
+          <span className="hero-beat-kicker">01 · THE JOURNEY</span>
+          <h2 className="hero-beat-display">I CHOSE THIS PATH</h2>
           <p className="hero-beat-copy">
-            Directing from the climax backward—capturing night thrillers in morning light.
+            Turning raw emotion, tight schedules, and pure cinema into stories that stay with you.
           </p>
         </div>
 
-        {/* BEAT 2 (53% - 78%): Coin Toss & Fist */}
+        {/* BEAT 2 (50% - 76%): The Coin & Fist */}
         <div
           className="hero-beat hero-beat-right"
           style={{
             opacity: beat2Opacity,
-            transform: `translate3d(0, ${(1 - beat2Opacity) * 20}px, 0)`,
+            transform: `translate3d(0, ${(1 - beat2Opacity) * 18}px, 0)`,
             pointerEvents: 'none'
           }}
         >
-          <span className="hero-beat-kicker">02 · AUDIENCE PROOF</span>
-          <h2 className="hero-beat-display">6.8M+ VIEWS</h2>
+          <span className="hero-beat-kicker">02 · THE DREAM</span>
+          <h2 className="hero-beat-display">BIGGER DREAMS</h2>
           <p className="hero-beat-copy">
-            Soorai · Salaiyora Siruvan · Jannalkaaran
+            Every short film is a stepping stone toward the theatrical feature screen.
           </p>
         </div>
 
-        {/* BEAT 3 (79% - 100%): Backlit "R" Profile Hold & CTAs */}
+        {/* BEAT 3 (78% - 100%): Final Backlit "R" Profile Hold */}
         <div
           className="hero-beat hero-beat-bottom-left"
           style={{
             opacity: beat3Opacity,
-            transform: `translate3d(0, ${(1 - beat3Opacity) * 18}px, 0)`,
+            transform: `translate3d(0, ${(1 - beat3Opacity) * 16}px, 0)`,
             pointerEvents: beat3Opacity > 0.25 ? 'auto' : 'none'
           }}
         >
-          <span className="hero-beat-kicker">DIRECTOR · WRITER · TAMIL CINEMA</span>
+          <span className="hero-beat-kicker">ASPIRING DIRECTOR · TAMIL CINEMA</span>
           <h2 className="hero-beat-display">{PERSON.name}</h2>
           <p className="hero-beat-copy">
-            PVR Top 10 Qualifier · Pure Cinema 8th Place · SAF Top 15
+            Crafted for the big screen. Ready for the next story.
           </p>
           <div className="hero-actions" style={{ marginTop: 18 }}>
             <Magnet padding={40} magnetStrength={4}>
