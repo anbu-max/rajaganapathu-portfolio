@@ -64,27 +64,10 @@ export default function HomePage() {
     );
 
     const proofEl = document.getElementById('achievements');
-    const ltrRail = document.getElementById('ltr-rail');
     let ioStats: IntersectionObserver | null = null;
     let countRaf = 0;
 
-    if (ltrRail && proofEl) {
-      if (detected.tier < 3) {
-        gsap.fromTo(
-          ltrRail,
-          { x: -24 },
-          {
-            x: 24,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: proofEl,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.5
-            }
-          }
-        );
-      }
+    if (proofEl) {
 
       const runNumberAnimations = () => {
         cancelAnimationFrame(countRaf);
@@ -277,27 +260,27 @@ export default function HomePage() {
                     <b data-count="33237">33,237</b>
                     <span>+</span>
                   </div>
-                  <div className="ltr-label">YouTube Views</div>
+                  <div className="ltr-label">YouTube</div>
                 </div>
                 <div className="ltr-stat">
                   <div className="ltr-num">
                     <b data-count="6.8" data-decimals="1">6.8</b>
                     <span>M+</span>
                   </div>
-                  <div className="ltr-label">Instagram Reel Views</div>
+                  <div className="ltr-label">Instagram</div>
                 </div>
                 <div className="ltr-stat">
                   <div className="ltr-num">
                     <b data-count="555">555</b>
                     <span>K+</span>
                   </div>
-                  <div className="ltr-label">Instagram Reel Likes</div>
+                  <div className="ltr-label">IG Likes</div>
                 </div>
                 <div className="ltr-stat">
                   <div className="ltr-num">
                     Top <span data-count="15">15</span>
                   </div>
-                  <div className="ltr-label">SAF Film Academy · VR Chennai</div>
+                  <div className="ltr-label">SAF · VR Chennai</div>
                 </div>
               </div>
             </div>
