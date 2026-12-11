@@ -357,9 +357,10 @@ export default function HomePage() {
               </figure>
 
               <div className="producer-strip gsap-text">
-                <h3>OPEN FOR PRODUCTIONS</h3>
+                <h3>READY FOR YOUR NEXT SET</h3>
                 <p className="copy-narrow" style={{ margin: '0 0 16px' }}>
-                  Short films, ad films, music videos, and brand stories.
+                  Producers, production houses, and directors—open for short films, ad films, music
+                  videos, and feature direction teams.
                 </p>
                 <a
                   className="btn-primary"
@@ -367,7 +368,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Send a project brief on WhatsApp ↗
+                  Send Brief on WhatsApp ↗
                 </a>
               </div>
             </div>
@@ -388,7 +389,7 @@ export default function HomePage() {
                 kicker="01 · DIRECTED BY RAJAGANAPATHY · 33,237+ VIEWS · 6.8M+ IG VIEWS"
                 title={MAIN_FILM.title}
                 tamilTitle={MAIN_FILM.tamilTitle}
-                description="Shot in reverse order starting from the final scene, with every night scene filmed in morning light—completed in 24 hours."
+                description="Four friends plan a heist during a temple festival—until one turn changes everything. Shot backward from the climax in 24 hours, pulling night scenes in morning sun."
                 href={MAIN_FILM.youtubeUrl}
               />
 
@@ -399,7 +400,7 @@ export default function HomePage() {
                 videoSrc="./videos/salai-hover-edit.mp4"
                 kicker="02 · DIRECTED · SHOT ON NIKON Z50"
                 title={SECOND_FILM.title}
-                description="A contrasting, human story about a child exploring society, environment, and the world around them."
+                description="Seen through a child’s eyes on the streets—quiet, honest, and raw. Shot on a Nikon Z50."
                 href={SECOND_FILM.instagramUrl}
               />
 
@@ -411,7 +412,7 @@ export default function HomePage() {
                 kicker={`03 · ${ASSOCIATE_FILM.role.toUpperCase()} · 8,866+ VIEWS`}
                 title={ASSOCIATE_FILM.title}
                 tamilTitle={ASSOCIATE_FILM.tamilTitle}
-                description={`${ASSOCIATE_FILM.logline} Released on ${ASSOCIATE_FILM.channel}.`}
+                description={`A lonely man yearning for a mother’s warmth, and the one person who sees his pain when the village turns violent. Associate Director & Cast · ${ASSOCIATE_FILM.channel}.`}
                 href={ASSOCIATE_FILM.youtubeUrl}
               />
             </div>
@@ -438,7 +439,7 @@ export default function HomePage() {
                     containerClassName="who-bio-heading"
                     textClassName="who-bio-text"
                   >
-                    {`“${PERSON.bio}” Born and working in Tamil cinema, Rajaganapathy directs character-driven stories with tight production discipline—built for theatrical tension and fast schedules.`}
+                    {`“${PERSON.bio}” A Chennai storyteller who writes for the quiet moments between dialogue—trusted by repeat crews to deliver theatrical tension on tight indie schedules.`}
                   </ScrollReveal>
                 </div>
 
@@ -446,22 +447,22 @@ export default function HomePage() {
                   <div className="craft-pillar">
                     <span className="craft-idx">01</span>
                     <div>
-                      <strong>Reverse-Order Directing</strong>
-                      <p>Shot <em>Soorai</em> from the climax backward to the opening scene.</p>
+                      <strong>Story Before Scale</strong>
+                      <p>Adapted S. Ramakrishnan’s short novel into a taut 10-minute thriller.</p>
                     </div>
                   </div>
                   <div className="craft-pillar">
                     <span className="craft-idx">02</span>
                     <div>
-                      <strong>Day-for-Night Craft</strong>
-                      <p>Night-thriller sequences captured in morning light with tight DI grading.</p>
+                      <strong>Calm Under Shoot Pressure</strong>
+                      <p>Shot <em>Soorai</em> in reverse order and pulled night scenes in morning light to wrap in 24 hours.</p>
                     </div>
                   </div>
                   <div className="craft-pillar">
                     <span className="craft-idx">03</span>
                     <div>
-                      <strong>24-Hour Turnaround</strong>
-                      <p>Principal shoot wrapped in 24 hours with a trusted repeat crew.</p>
+                      <strong>A Crew That Comes Back</strong>
+                      <p>Barath V and Abimanyu returned across films—because good sets build trust.</p>
                     </div>
                   </div>
                 </div>
@@ -469,7 +470,7 @@ export default function HomePage() {
                 <div className="who-actions gsap-text">
                   <Magnet padding={40} magnetStrength={0.35}>
                     <a className="btn-primary" href="#contact">
-                      Work with Rajaganapathy ↗
+                      Hire Rajaganapathy ↗
                     </a>
                   </Magnet>
                   <a
@@ -536,9 +537,9 @@ export default function HomePage() {
                 </p>
                 <h2 className="display-lg gsap-text">WHAT PEOPLE SAID</h2>
                 <p className="copy-narrow gsap-text" style={{ margin: '14px 0 18px' }}>
-                  <em>Soorai</em> sparked massive organic conversation online—crossing{' '}
-                  <strong>6.8M+ views</strong> and <strong>555K+ likes</strong> on Instagram reels
-                  alongside praise from independent cinema reviewers.
+                  Strangers didn’t just watch <em>Soorai</em>—they shared it{' '}
+                  <strong>6.8M+ times</strong> and left <strong>555K+ likes</strong> because the
+                  ending hit home.
                 </p>
                 <a
                   className="btn-primary-light"

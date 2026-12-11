@@ -218,12 +218,12 @@ export default function HeroScrollSequence({
             pointerEvents: beat0Opacity > 0.2 ? 'auto' : 'none'
           }}
         >
-          <span className="hero-beat-kicker">ASPIRING DIRECTOR · CHENNAI</span>
+          <span className="hero-beat-kicker">DIRECTOR · WRITER · CHENNAI</span>
           <h1 className="hero-beat-title">{PERSON.name}</h1>
-          <p className="hero-beat-sub">Crafted for the big screen.</p>
+          <p className="hero-beat-sub">Stories that hold a theater in silence.</p>
           <div className="hero-scroll-cue">
             <Icon icon="mdi:arrow-down" width={18} height={18} />
-            <span>Scroll to explore</span>
+            <span>Scroll to enter</span>
           </div>
         </div>
 
@@ -236,10 +236,10 @@ export default function HeroScrollSequence({
             pointerEvents: 'none'
           }}
         >
-          <span className="hero-beat-kicker">01 · THE JOURNEY</span>
+          <span className="hero-beat-kicker">01 · THE CALL</span>
           <h2 className="hero-beat-display">I CHOSE THIS PATH</h2>
           <p className="hero-beat-copy">
-            Turning raw emotion, tight schedules, and pure cinema into stories that stay with you.
+            Before a single camera rolls, a story has to make you feel something.
           </p>
         </div>
 
@@ -252,10 +252,10 @@ export default function HeroScrollSequence({
             pointerEvents: 'none'
           }}
         >
-          <span className="hero-beat-kicker">02 · THE DREAM</span>
-          <h2 className="hero-beat-display">BIGGER DREAMS</h2>
+          <span className="hero-beat-kicker">02 · ON THE FLOOR</span>
+          <h2 className="hero-beat-display">24 HOURS. ONE CREW.</h2>
           <p className="hero-beat-copy">
-            Every short film is a stepping stone toward the theatrical feature screen.
+            When the budget is tight and the clock is ticking, story discipline wins.
           </p>
         </div>
 
@@ -268,15 +268,15 @@ export default function HeroScrollSequence({
             pointerEvents: beat3Opacity > 0.25 ? 'auto' : 'none'
           }}
         >
-          <span className="hero-beat-kicker">ASPIRING DIRECTOR · TAMIL CINEMA</span>
+          <span className="hero-beat-kicker">TAMIL CINEMA · FEATURE ASPIRANT</span>
           <h2 className="hero-beat-display">{PERSON.name}</h2>
           <p className="hero-beat-copy">
-            Crafted for the big screen. Ready for the next story.
+            Built for audiences who still clap in the dark—and producers who back conviction.
           </p>
           <div className="hero-actions" style={{ marginTop: 18 }}>
             <Magnet padding={40} magnetStrength={4}>
               <a className="btn-primary-light" href="#films">
-                Explore His Films ↓
+                Watch His Films ↓
               </a>
             </Magnet>
             <a

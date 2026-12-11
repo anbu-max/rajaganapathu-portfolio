@@ -4,27 +4,17 @@ import { useState, type FormEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { PERSON } from '@/data/portfolio';
 
-const ROLES = ['Writing', 'Co-Writing', 'Direction', 'Assistant Director'] as const;
-
 export default function ContactForm() {
-  const [selectedRoles, setSelectedRoles] = useState<string[]>(['Direction']);
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-
-  const toggleRole = (role: string) => {
-    setSelectedRoles((prev) =>
-      prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]
-    );
-  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !senderEmail.trim() || !message.trim()) return;
 
     setStatus('sending');
-    const rolesText = selectedRoles.length > 0 ? selectedRoles.join(', ') : 'General Inquiry';
 
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${PERSON.email}`, {
@@ -36,9 +26,8 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: name.trim(),
           email: senderEmail.trim(),
-          roles: rolesText,
-          _subject: `Portfolio Inquiry (${rolesText}) from ${name.trim()}`,
-          message: `Open to work with your team — Roles: ${rolesText}\n\n${message.trim()}`
+          _subject: `Film Inquiry from ${name.trim()}`,
+          message: message.trim()
         })
       });
 
@@ -56,38 +45,22 @@ export default function ContactForm() {
   };
 
   const mailtoFallback = `mailto:${PERSON.email}?subject=${encodeURIComponent(
-    `Team Collaboration: ${selectedRoles.join(', ') || 'Film Project'}`
-  )}&body=${encodeURIComponent(
-    `Hi Raja,\n\nName: ${name}\nRoles: ${selectedRoles.join(', ')}\n\n${message}`
-  )}`;
+    `Film Inquiry from ${name || 'Producer / Filmmaker'}`
+  )}&body=${encodeURIComponent(`Hi Raja,\n\nName: ${name}\n\n${message}`)}`;
 
   return (
     <form className="contact-form-card" onSubmit={handleSubmit} aria-label="Send an email inquiry">
       <div className="contact-form-head">
         <p className="muted" style={{ margin: '0 0 4px', fontSize: '0.78rem', letterSpacing: '0.1em' }}>
-          OPEN TO WORK WITH YOUR TEAM
+          OPEN TO DIRECT A MOVIE
         </p>
         <h3 className="display-lg" style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.6rem)' }}>
-          SEND A DIRECT EMAIL
+          LET’S TALK STORY
         </h3>
-      </div>
-
-      <div className="role-pills" role="group" aria-label="Select collaboration roles">
-        {ROLES.map((role) => {
-          const active = selectedRoles.includes(role);
-          return (
-            <button
-              key={role}
-              type="button"
-              onClick={() => toggleRole(role)}
-              aria-pressed={active}
-              className={`role-pill ${active ? 'is-active' : ''}`}
-            >
-              {active && <Icon icon="mdi:check" width={16} height={16} />}
-              <span>{role}</span>
-            </button>
-          );
-        })}
+        <p className="copy-narrow" style={{ margin: '8px 0 0', fontSize: '0.95rem', color: 'var(--ink-muted)' }}>
+          Open to talk about direction, writing, and working as an assistant director. Tell me what
+          you’re building—no pitch is too early.
+        </p>
       </div>
 
       <div className="form-row">
@@ -98,7 +71,7 @@ export default function ContactForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Producer / Director / Team name"
+            placeholder="Producer, director, or production house"
           />
         </label>
 
@@ -115,13 +88,13 @@ export default function ContactForm() {
       </div>
 
       <label className="form-field">
-        <span>Project Brief</span>
+        <span>Your Story, Script, or Shoot</span>
         <textarea
-          rows={3}
+          rows={4}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Share your script, shoot dates, or team requirement..."
+          placeholder="Tell Raja about the film, script stage, shoot dates, or how you'd like to collaborate..."
         />
       </label>
 
@@ -133,13 +106,13 @@ export default function ContactForm() {
               ? 'Sending...'
               : status === 'sent'
                 ? 'Sent to Raja ✓'
-                : 'Send Email ↗'}
+                : 'Start the Conversation ↗'}
           </span>
         </button>
 
         {status === 'sent' && (
           <p className="form-status is-ok">
-            Inquiry sent to <strong>{PERSON.email}</strong>.
+            Message sent to <strong>{PERSON.email}</strong>. Raja replies personally.
           </p>
         )}
 
