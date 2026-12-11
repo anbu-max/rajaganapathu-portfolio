@@ -811,6 +811,31 @@ canvas {
   transform: translateY(-4px) scale(1.018);
 }
 
+.wavy-scribble-svg {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0;
+  width: calc(100% + 4px);
+  height: 11px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wavy-scribble-path {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  transition: stroke-dashoffset 0.75s var(--ease-cinema);
+}
+
+.wavy-scribble-path.is-second {
+  transition-delay: 0.14s;
+}
+
+.wavy-scribble.is-drawn .wavy-scribble-path {
+  stroke-dashoffset: 0;
+}
+
 .brand-scribble {
   position: relative;
   display: inline-block;

@@ -336,13 +336,11 @@ export default function HomePage() {
                 </div>
                 <h3 className="laurel-title">Top 15 Short Films</h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  <ScribbleText color="#F59E0B">VR Chennai</ScribbleText> Theater Screening
+                  VR Chennai Theater Screening
                 </p>
               </article>
               <article className="laurel-card gsap-text">
-                <div className="laurel-badge">
-                  <ScribbleText color="#F59E0B">Cinema Calendar</ScribbleText> · 343K
-                </div>
+                <div className="laurel-badge">CINEMA CALENDAR · 343K</div>
                 <h3 className="laurel-title">33,237+ YT Views</h3>
                 <p className="muted" style={{ margin: 0 }}>
                   Official Short Film Release
@@ -350,9 +348,7 @@ export default function HomePage() {
               </article>
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">LITERARY ADAPTATION</div>
-                <h3 className="laurel-title">
-                  <ScribbleText color="#06B6D4">S. Ramakrishnan</ScribbleText>
-                </h3>
+                <h3 className="laurel-title">S. Ramakrishnan</h3>
                 <p className="muted" style={{ margin: 0 }}>
                   Inspired by his short novel. Special Credits.
                 </p>
@@ -472,9 +468,8 @@ export default function HomePage() {
                     <div>
                       <strong>Directing Soorai in Reverse Order</strong>
                       <p>
-                        Adapted <ScribbleText color="#F59E0B">S. Ramakrishnan</ScribbleText>’s
-                        short novel, shot from climax to opening, and pulled night scenes in morning
-                        sun to wrap in 24 hours.
+                        Adapted S. Ramakrishnan’s short novel, shot from climax to opening, and
+                        pulled night scenes in morning sun to wrap in 24 hours.
                       </p>
                     </div>
                   </div>
