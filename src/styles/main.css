@@ -480,6 +480,25 @@ canvas {
   width: min(92vw, 620px);
 }
 
+@media (max-width: 767px) {
+  .hero-beat-left,
+  .hero-beat-right {
+    left: 20px;
+    right: 20px;
+    bottom: clamp(44px, 8svh, 80px);
+    text-align: center;
+  }
+
+  .hero-beat-left .hero-beat-copy,
+  .hero-beat-right .hero-beat-copy {
+    margin-inline: auto;
+  }
+
+  .hero-beat-bottom-center {
+    bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
+
 .hero-beat-kicker {
   display: inline-block;
   padding: 5px 12px;
