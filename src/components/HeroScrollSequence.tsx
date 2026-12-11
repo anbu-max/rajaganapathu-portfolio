@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 import Magnet from '@/components/reactbits/Magnet';
 import HeroThreeAtmosphere from '@/components/HeroThreeAtmosphere';
-import { PERSON, WHATSAPP_DIRECT_URL } from '@/data/portfolio';
+import { PERSON } from '@/data/portfolio';
 
 const TOTAL_FRAMES = 240;
 
@@ -210,7 +210,7 @@ export default function HeroScrollSequence({
           <HeroThreeAtmosphere enabled={threeEnabled} />
         </div>
 
-        {/* BEAT 0 (0% - 22%): Opening Door Void */}
+        {/* BEAT 0 (0% - 18%): Opening Door Void */}
         <div
           className="hero-beat hero-beat-center"
           style={{
@@ -219,16 +219,16 @@ export default function HeroScrollSequence({
             pointerEvents: beat0Opacity > 0.2 ? 'auto' : 'none'
           }}
         >
-          <span className="hero-beat-kicker">DIRECTOR · WRITER · CHENNAI</span>
+          <span className="hero-beat-kicker">DIRECTOR · WRITER</span>
           <h1 className="hero-beat-title">{PERSON.name}</h1>
-          <p className="hero-beat-sub">Stories that hold a theater in silence.</p>
+          <p className="hero-beat-sub">Making Tamil films people remember.</p>
           <div className="hero-scroll-cue">
             <Icon icon="mdi:arrow-down" width={18} height={18} />
             <span>Scroll to enter</span>
           </div>
         </div>
 
-        {/* BEAT 1 (24% - 48%): Stepping Through the Light */}
+        {/* BEAT 1 (20% - 42%): Stepping Through the Light */}
         <div
           className="hero-beat hero-beat-left"
           style={{
@@ -237,10 +237,10 @@ export default function HeroScrollSequence({
             pointerEvents: 'none'
           }}
         >
-          <span className="hero-beat-kicker">01 · THE CALL</span>
-          <h2 className="hero-beat-display">I CHOSE THIS PATH</h2>
+          <span className="hero-beat-kicker">01 · WHY CINEMA</span>
+          <h2 className="hero-beat-display">WHY THE FILM INDUSTRY</h2>
           <p className="hero-beat-copy">
-            Before a single camera rolls, a story has to make you feel something.
+            Because a good story stays with you long after the lights come back on.
           </p>
         </div>
 
@@ -272,37 +272,32 @@ export default function HeroScrollSequence({
           <span className="hero-beat-kicker">03 · CRAFTED FOR CINEMA</span>
           <h2 className="hero-beat-display">WRITER &amp; DIRECTOR</h2>
           <p className="hero-beat-copy">
-            Built for audiences who still clap in the dark and producers who back conviction.
+            Writing and directing stories that make people feel something real.
           </p>
         </div>
 
-        {/* BEAT 4 (85% - 100%): Final Wide-Angle "DIRECTOR" Hold */}
+        {/* BEAT 4 (85% - 100%): Final Wide-Angle "DIRECTOR" Hold Centered Between Hands */}
         <div
-          className="hero-beat hero-beat-bottom-left"
+          className="hero-beat hero-beat-bottom-center"
           style={{
             opacity: beat4Opacity,
-            transform: `translate3d(0, ${(1 - beat4Opacity) * 16}px, 0)`,
+            transform: `translate3d(-50%, ${(1 - beat4Opacity) * 16}px, 0)`,
             pointerEvents: beat4Opacity > 0.25 ? 'auto' : 'none'
           }}
         >
-          <span className="hero-beat-kicker">TAMIL CINEMA · FEATURE ASPIRANT</span>
+          <span className="hero-beat-kicker">CINEMA · WRITER &amp; DIRECTOR</span>
           <h2 className="hero-beat-display">{PERSON.name}</h2>
-          <p className="hero-beat-copy">
+          <p className="hero-beat-copy" style={{ marginInline: 'auto' }}>
             Open to direct a film, write stories that make people talk, and build with your team.
           </p>
-          <div className="hero-actions" style={{ marginTop: 18 }}>
+          <div className="hero-actions" style={{ marginTop: 18, justifyContent: 'center' }}>
             <Magnet padding={40} magnetStrength={4}>
               <a className="btn-primary-light" href="#films">
-                Watch His Films ↓
+                Watch My Films ↓
               </a>
             </Magnet>
-            <a
-              className="btn-outline-light"
-              href={WHATSAPP_DIRECT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book a Shoot ↗
+            <a className="btn-outline-light" href="#contact">
+              Open for a Cup of Tea ☕
             </a>
           </div>
         </div>

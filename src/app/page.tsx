@@ -9,6 +9,7 @@ import CinemaIntro from '@/components/CinemaIntro';
 import HeroScrollSequence from '@/components/HeroScrollSequence';
 import FilmHoverCard from '@/components/FilmHoverCard';
 import TheaterFlipCard from '@/components/TheaterFlipCard';
+import ScribbleText from '@/components/ScribbleText';
 import TrustMarquee from '@/components/TrustMarquee';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
 import ContactForm from '@/components/ContactForm';
@@ -304,7 +305,7 @@ export default function HomePage() {
             <div className="laurel-grid">
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">
-                  <span className="brand-scribble is-yellow">PVR National Competition</span>
+                  <ScribbleText color="#06B6D4">PVR National Competition</ScribbleText>
                 </div>
                 <h3 className="laurel-title">Top 10 Qualifier</h3>
                 <p className="muted" style={{ margin: 0 }}>
@@ -313,7 +314,7 @@ export default function HomePage() {
               </article>
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">
-                  <span className="brand-scribble is-blue">Pure Cinema</span>
+                  <ScribbleText color="#F59E0B">Pure Cinema</ScribbleText>
                 </div>
                 <h3 className="laurel-title">8th Place</h3>
                 <p className="muted" style={{ margin: 0 }}>
@@ -322,7 +323,7 @@ export default function HomePage() {
               </article>
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">
-                  <span className="brand-scribble is-coral">Morais Cinematics</span> · JUL 2025
+                  <ScribbleText color="#EA580C">Morais Cinematics</ScribbleText> · JUL 2025
                 </div>
                 <h3 className="laurel-title">Top 10 Winners</h3>
                 <p className="muted" style={{ margin: 0 }}>
@@ -331,16 +332,16 @@ export default function HomePage() {
               </article>
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">
-                  <span className="brand-scribble is-yellow">SAF Film Academy</span>
+                  <ScribbleText color="#06B6D4">SAF Film Academy</ScribbleText>
                 </div>
                 <h3 className="laurel-title">Top 15 Short Films</h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  <span className="brand-scribble is-subtle">VR Chennai</span> Theater Screening
+                  <ScribbleText color="#F59E0B">VR Chennai</ScribbleText> Theater Screening
                 </p>
               </article>
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">
-                  <span className="brand-scribble is-yellow">Cinema Calendar</span> · 343K
+                  <ScribbleText color="#F59E0B">Cinema Calendar</ScribbleText> · 343K
                 </div>
                 <h3 className="laurel-title">33,237+ YT Views</h3>
                 <p className="muted" style={{ margin: 0 }}>
@@ -350,7 +351,7 @@ export default function HomePage() {
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">LITERARY ADAPTATION</div>
                 <h3 className="laurel-title">
-                  <span className="brand-scribble is-yellow">S. Ramakrishnan</span>
+                  <ScribbleText color="#06B6D4">S. Ramakrishnan</ScribbleText>
                 </h3>
                 <p className="muted" style={{ margin: 0 }}>
                   Inspired by his short novel. Special Credits.
@@ -384,13 +385,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SCENE 3: DIRECTED FILMS & DIRECTION */}
-        <section className="scene-stacked-films" id="films" aria-label="Directed Films">
+        {/* SCENE 3: DIRECTION & FILMS */}
+        <section className="scene-stacked-films" id="films" aria-label="Direction and Films">
           <div className="wrap">
             <p className="muted gsap-text" style={{ margin: '0 0 6px' }}>
-              RANGE ACROSS THRILLER, STREET DRAMA &amp; EMOTION
+              THRILLER, STREET DRAMA &amp; EMOTION
             </p>
-            <h2 className="display-lg gsap-text">DIRECTED FILMS &amp; DIRECTION</h2>
+            <h2 className="display-lg gsap-text">DIRECTION &amp; FILMS</h2>
 
             <div className="film-stack">
               <FilmHoverCard
@@ -410,9 +411,9 @@ export default function HomePage() {
                 posterSrc="./posters/salai-poster.webp"
                 posterAlt="Salaiyora Siruvan visual frame"
                 videoSrc="./videos/salai-hover-edit.mp4"
-                kicker="02 · DIRECTED · SHOT ON NIKON Z50"
+                kicker="02 · DIRECTED BY RAJAGANAPATHY"
                 title={SECOND_FILM.title}
-                description="Seen through a child’s eyes on the streets: quiet, honest, and raw. Shot on a Nikon Z50."
+                description="A quiet story about a street kid trying to survive and make sense of the world around him."
                 href={SECOND_FILM.instagramUrl}
               />
 
@@ -451,7 +452,7 @@ export default function HomePage() {
                     containerClassName="who-bio-heading"
                     textClassName="who-bio-text"
                   >
-                    {`“${PERSON.bio}” Born in Trichy and working in Chennai, I write and direct grounded Tamil stories. From assisting on the feature film Junga to directing Soorai in 24 hours, every frame is built for the theater room.`}
+                    {`“${PERSON.bio}” Born in Trichy and working in Chennai, I write and direct grounded Tamil stories. From assisting on Junga to directing Soorai in 24 hours, I care about one thing: making people feel the story.`}
                   </ScrollReveal>
                 </div>
 
@@ -461,8 +462,8 @@ export default function HomePage() {
                     <div>
                       <strong>Assistant Director on Junga &amp; Jannalkaaran</strong>
                       <p>
-                        Learned large set discipline as Assistant Director in <em>Junga</em>, and
-                        served as Associate Director &amp; Cast on <em>Jannalkaaran</em>.
+                        Worked as Assistant Director in the feature film <em>Junga</em>, and served
+                        as Associate Director &amp; Cast on <em>Jannalkaaran</em>.
                       </p>
                     </div>
                   </div>
@@ -471,7 +472,7 @@ export default function HomePage() {
                     <div>
                       <strong>Directing Soorai in Reverse Order</strong>
                       <p>
-                        Adapted <span className="brand-scribble is-yellow">S. Ramakrishnan</span>’s
+                        Adapted <ScribbleText color="#F59E0B">S. Ramakrishnan</ScribbleText>’s
                         short novel, shot from climax to opening, and pulled night scenes in morning
                         sun to wrap in 24 hours.
                       </p>
@@ -480,10 +481,10 @@ export default function HomePage() {
                   <div className="craft-pillar">
                     <span className="craft-idx">03</span>
                     <div>
-                      <strong>Salaiyora Siruvan &amp; Repeat Crew Trust</strong>
+                      <strong>Salaiyora Siruvan · Street Story</strong>
                       <p>
-                        Directed <em>Salaiyora Siruvan</em> on a Nikon Z50. Collaborators like Barath
-                        V and Abimanyu return project after project.
+                        Directed a grounded story about a young boy living on the streets, told
+                        simply and honestly without loud melodrama.
                       </p>
                     </div>
                   </div>

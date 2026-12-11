@@ -473,6 +473,13 @@ canvas {
   text-align: left;
 }
 
+.hero-beat-bottom-center {
+  left: 50%;
+  bottom: clamp(32px, 6svh, 64px);
+  text-align: center;
+  width: min(92vw, 620px);
+}
+
 .hero-beat-kicker {
   display: inline-block;
   padding: 5px 12px;
