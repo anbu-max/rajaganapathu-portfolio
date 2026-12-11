@@ -272,7 +272,7 @@ export default function HeroScrollSequence({
           <span className="hero-beat-kicker">03 · CRAFTED FOR CINEMA</span>
           <h2 className="hero-beat-display">WRITER &amp; DIRECTOR</h2>
           <p className="hero-beat-copy">
-            Built for audiences who still clap in the dark—and producers who back conviction.
+            Built for audiences who still clap in the dark and producers who back conviction.
           </p>
         </div>
 

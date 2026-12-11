@@ -19,6 +19,7 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
   const [clapperActive, setClapperActive] = useState(false);
   const [hideCountdown, setHideCountdown] = useState(false);
   const [irisOpening, setIrisOpening] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -43,12 +44,18 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
     }
   }, [reducedMotion, onHeroReveal]);
 
-  // Stage 1: 1.2s spinning camera iris -> Stage 2: 3..2..1 countdown
+  // Stage 1: Spin camera iris while preloading countdown video & hero frames (min 1.1s, max 2.4s)
   useEffect(() => {
     if (phase !== 'spin') return;
-    const t = window.setTimeout(() => setPhase('countdown'), 1200);
-    return () => clearTimeout(t);
-  }, [phase]);
+    const minTimer = window.setTimeout(() => {
+      if (videoReady) setPhase('countdown');
+    }, 1100);
+    const maxTimer = window.setTimeout(() => setPhase('countdown'), 2200);
+    return () => {
+      window.clearTimeout(minTimer);
+      window.clearTimeout(maxTimer);
+    };
+  }, [phase, videoReady]);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -178,12 +185,34 @@ export default function CinemaIntro({ reducedMotion, onHeroReveal }: Props) {
         </button>
       </div>
 
-      {/* Stage 1: Spinning Cinematography Camera Iris */}
+      {/* Stage 1: Spinning Cinematography Camera Iris + Audio Permission Cue */}
       {phase === 'spin' && (
         <div className="intro-fullscreen-stage">
-          <div className="intro-camera-spin" aria-hidden="true">
-            <Icon icon="mdi:camera-iris" width={88} height={88} />
+          <div className="intro-preload-stack">
+            <div className="intro-camera-spin" aria-hidden="true">
+              <Icon icon="mdi:camera-iris" width={88} height={88} />
+            </div>
+            <button
+              type="button"
+              className="intro-audio-prompt"
+              onClick={() => {
+                setSoundOn(true);
+                soundEngine.setEnabled(true);
+                soundEngine.playCountdownTick();
+              }}
+            >
+              <Icon icon={soundOn ? 'mdi:volume-high' : 'mdi:volume-off'} width={18} height={18} />
+              <span>{soundOn ? 'Audio Ready · Loading Reel' : 'Tap to Enable Audio'}</span>
+            </button>
           </div>
+          <video
+            src="./intro/countdown-6to0.mp4"
+            preload="auto"
+            muted
+            playsInline
+            onCanPlayThrough={() => setVideoReady(true)}
+            style={{ display: 'none' }}
+          />
         </div>
       )}
 

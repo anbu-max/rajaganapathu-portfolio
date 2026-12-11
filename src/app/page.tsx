@@ -8,6 +8,7 @@ import { Icon } from '@iconify/react';
 import CinemaIntro from '@/components/CinemaIntro';
 import HeroScrollSequence from '@/components/HeroScrollSequence';
 import FilmHoverCard from '@/components/FilmHoverCard';
+import TheaterFlipCard from '@/components/TheaterFlipCard';
 import TrustMarquee from '@/components/TrustMarquee';
 import ReviewPlayerCard from '@/components/ReviewPlayerCard';
 import ContactForm from '@/components/ContactForm';
@@ -260,10 +261,13 @@ export default function HomePage() {
           />
         </section>
 
-        {/* SCENE 2: WHAT HE HAS DONE (Animated Numbers + Laurels + Theater) */}
-        <section className="scene-achievements" id="achievements" aria-label="What He Has Done">
+        {/* SCENE 2: WHAT I HAVE DONE (Why Me + Animated Numbers + Scribble Laurels + Flip Theater + Marquee) */}
+        <section className="scene-achievements" id="achievements" aria-label="What I Have Done">
           <div className="wrap">
-            <h2 className="display-lg gsap-text">WHAT HE HAS DONE</h2>
+            <p className="muted gsap-text" style={{ margin: '0 0 6px' }}>
+              WHY PRODUCERS BACK MY SETS
+            </p>
+            <h2 className="display-lg gsap-text">WHAT I HAVE DONE</h2>
 
             <div className="ltr-rail-wrap">
               <div className="ltr-rail" id="ltr-rail">
@@ -299,68 +303,69 @@ export default function HomePage() {
 
             <div className="laurel-grid">
               <article className="laurel-card gsap-text">
-                <div className="laurel-badge">PVR · NATIONAL COMPETITION</div>
+                <div className="laurel-badge">
+                  <span className="brand-scribble is-yellow">PVR National Competition</span>
+                </div>
                 <h3 className="laurel-title">Top 10 Qualifier</h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  ~500 films entered · Qualified for Top 10
+                  ~500 films entered. Qualified for Top 10.
                 </p>
               </article>
               <article className="laurel-card gsap-text">
-                <div className="laurel-badge">PURE CINEMA</div>
+                <div className="laurel-badge">
+                  <span className="brand-scribble is-blue">Pure Cinema</span>
+                </div>
                 <h3 className="laurel-title">8th Place</h3>
                 <p className="muted" style={{ margin: 0 }}>
                   Official Competition Ranking
                 </p>
               </article>
               <article className="laurel-card gsap-text">
-                <div className="laurel-badge">MORAIS CINEMATICS · JUL 2025</div>
+                <div className="laurel-badge">
+                  <span className="brand-scribble is-coral">Morais Cinematics</span> · JUL 2025
+                </div>
                 <h3 className="laurel-title">Top 10 Winners</h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  State-Level Short Film Contest · Trichy
+                  State Level Short Film Contest, Trichy
                 </p>
               </article>
               <article className="laurel-card gsap-text">
-                <div className="laurel-badge">OFFICIAL SCREENING</div>
+                <div className="laurel-badge">
+                  <span className="brand-scribble is-yellow">SAF Film Academy</span>
+                </div>
                 <h3 className="laurel-title">Top 15 Short Films</h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  SAF Film Academy · VR Chennai Theater Screening
+                  <span className="brand-scribble is-subtle">VR Chennai</span> Theater Screening
                 </p>
               </article>
               <article className="laurel-card gsap-text">
-                <div className="laurel-badge">CINEMA CALENDAR · 343K</div>
+                <div className="laurel-badge">
+                  <span className="brand-scribble is-yellow">Cinema Calendar</span> · 343K
+                </div>
                 <h3 className="laurel-title">33,237+ YT Views</h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  2,157 Likes · 3.2K Hype Points
+                  Official Short Film Release
                 </p>
               </article>
               <article className="laurel-card gsap-text">
                 <div className="laurel-badge">LITERARY ADAPTATION</div>
-                <h3 className="laurel-title">S. Ramakrishnan</h3>
+                <h3 className="laurel-title">
+                  <span className="brand-scribble is-yellow">S. Ramakrishnan</span>
+                </h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  Inspired by his short novel · Special Credits
+                  Inspired by his short novel. Special Credits.
                 </p>
               </article>
             </div>
 
-            <TrustMarquee />
-
             <div className="proof-split">
-              <figure className="theater-card gsap-text" style={{ margin: 0 }}>
-                <img
-                  src="./images/theater-screening.webp"
-                  alt="Audience watching Soorai projected on a cinema screen at VR Chennai"
-                  loading="lazy"
-                />
-                <figcaption className="theater-caption">
-                  VR Chennai Theater Screening · SAF Film Academy
-                </figcaption>
-              </figure>
+              <TheaterFlipCard />
 
               <div className="producer-strip gsap-text">
                 <h3>READY FOR YOUR NEXT SET</h3>
                 <p className="copy-narrow" style={{ margin: '0 0 16px' }}>
-                  Producers, production houses, and directors—open for short films, ad films, music
-                  videos, and feature direction teams.
+                  Producers, production houses, and directors: open for short films, ad films,
+                  music videos, and feature direction teams.
                 </p>
                 <a
                   className="btn-primary"
@@ -373,12 +378,19 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          <div style={{ marginTop: '36px' }}>
+            <TrustMarquee />
+          </div>
         </section>
 
-        {/* SCENE 3: EQUAL-SIZE STACKED FILM CARDS */}
-        <section className="scene-stacked-films" id="films" aria-label="Filmography">
+        {/* SCENE 3: DIRECTED FILMS & DIRECTION */}
+        <section className="scene-stacked-films" id="films" aria-label="Directed Films">
           <div className="wrap">
-            <h2 className="display-lg gsap-text">FILMS</h2>
+            <p className="muted gsap-text" style={{ margin: '0 0 6px' }}>
+              RANGE ACROSS THRILLER, STREET DRAMA &amp; EMOTION
+            </p>
+            <h2 className="display-lg gsap-text">DIRECTED FILMS &amp; DIRECTION</h2>
 
             <div className="film-stack">
               <FilmHoverCard
@@ -386,10 +398,10 @@ export default function HomePage() {
                 posterSrc="./posters/soorai-bw-poster.webp"
                 posterAlt="Soorai poster"
                 videoSrc="./videos/soorai-hover-edit.mp4"
-                kicker="01 · DIRECTED BY RAJAGANAPATHY · 33,237+ VIEWS · 6.8M+ IG VIEWS"
+                kicker="01 · DIRECTED BY RAJAGANAPATHY · 33,237+ YT VIEWS · 6.8M+ IG VIEWS"
                 title={MAIN_FILM.title}
                 tamilTitle={MAIN_FILM.tamilTitle}
-                description="Four friends plan a heist during a temple festival—until one turn changes everything. Shot backward from the climax in 24 hours, pulling night scenes in morning sun."
+                description="Four friends plan a heist during a temple festival until one turn changes everything. Shot backward from the climax in 24 hours, pulling night scenes in morning sun."
                 href={MAIN_FILM.youtubeUrl}
               />
 
@@ -400,7 +412,7 @@ export default function HomePage() {
                 videoSrc="./videos/salai-hover-edit.mp4"
                 kicker="02 · DIRECTED · SHOT ON NIKON Z50"
                 title={SECOND_FILM.title}
-                description="Seen through a child’s eyes on the streets—quiet, honest, and raw. Shot on a Nikon Z50."
+                description="Seen through a child’s eyes on the streets: quiet, honest, and raw. Shot on a Nikon Z50."
                 href={SECOND_FILM.instagramUrl}
               />
 
@@ -412,22 +424,22 @@ export default function HomePage() {
                 kicker={`03 · ${ASSOCIATE_FILM.role.toUpperCase()} · 8,866+ VIEWS`}
                 title={ASSOCIATE_FILM.title}
                 tamilTitle={ASSOCIATE_FILM.tamilTitle}
-                description={`A lonely man yearning for a mother’s warmth, and the one person who sees his pain when the village turns violent. Associate Director & Cast · ${ASSOCIATE_FILM.channel}.`}
+                description={`A lonely man yearning for a mother’s warmth, and the one person who sees his pain when the village turns violent. Associate Director & Cast on ${ASSOCIATE_FILM.channel}.`}
                 href={ASSOCIATE_FILM.youtubeUrl}
               />
             </div>
           </div>
         </section>
 
-        {/* SCENE 4: WHO HE IS (Asymmetric Editorial Grid + Craft Pillars + Proof Bento) */}
-        <section className="scene-who" id="about" aria-label="Who Rajaganapathy Is">
+        {/* SCENE 4: WHO AM I (Trichy to Chennai + Junga AD + Film-by-Film Craft + Proof Bento) */}
+        <section className="scene-who" id="about" aria-label="Who I Am">
           <div className="wrap">
             <div className="who-grid">
               <div className="who-copy">
                 <p className="muted gsap-text" style={{ margin: '0 0 8px' }}>
-                  THE FILMMAKER · {PERSON.location.toUpperCase()}
+                  FROM TRICHY TO CHENNAI · WRITER &amp; DIRECTOR
                 </p>
-                <h2 className="display-lg gsap-text">WHO HE IS</h2>
+                <h2 className="display-lg gsap-text">WHO AM I</h2>
 
                 <div className="who-bio">
                   <ScrollReveal
@@ -439,7 +451,7 @@ export default function HomePage() {
                     containerClassName="who-bio-heading"
                     textClassName="who-bio-text"
                   >
-                    {`“${PERSON.bio}” A Chennai storyteller who writes for the quiet moments between dialogue—trusted by repeat crews to deliver theatrical tension on tight indie schedules.`}
+                    {`“${PERSON.bio}” Born in Trichy and working in Chennai, I write and direct grounded Tamil stories. From assisting on the feature film Junga to directing Soorai in 24 hours, every frame is built for the theater room.`}
                   </ScrollReveal>
                 </div>
 
@@ -447,36 +459,46 @@ export default function HomePage() {
                   <div className="craft-pillar">
                     <span className="craft-idx">01</span>
                     <div>
-                      <strong>Story Before Scale</strong>
-                      <p>Adapted S. Ramakrishnan’s short novel into a taut 10-minute thriller.</p>
+                      <strong>Assistant Director on Junga &amp; Jannalkaaran</strong>
+                      <p>
+                        Learned large set discipline as Assistant Director in <em>Junga</em>, and
+                        served as Associate Director &amp; Cast on <em>Jannalkaaran</em>.
+                      </p>
                     </div>
                   </div>
                   <div className="craft-pillar">
                     <span className="craft-idx">02</span>
                     <div>
-                      <strong>Calm Under Shoot Pressure</strong>
-                      <p>Shot <em>Soorai</em> in reverse order and pulled night scenes in morning light to wrap in 24 hours.</p>
+                      <strong>Directing Soorai in Reverse Order</strong>
+                      <p>
+                        Adapted <span className="brand-scribble is-yellow">S. Ramakrishnan</span>’s
+                        short novel, shot from climax to opening, and pulled night scenes in morning
+                        sun to wrap in 24 hours.
+                      </p>
                     </div>
                   </div>
                   <div className="craft-pillar">
                     <span className="craft-idx">03</span>
                     <div>
-                      <strong>A Crew That Comes Back</strong>
-                      <p>Barath V and Abimanyu returned across films—because good sets build trust.</p>
+                      <strong>Salaiyora Siruvan &amp; Repeat Crew Trust</strong>
+                      <p>
+                        Directed <em>Salaiyora Siruvan</em> on a Nikon Z50. Collaborators like Barath
+                        V and Abimanyu return project after project.
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 <p className="who-producer-callout gsap-text">
                   <strong>To Producers:</strong> If you’re looking for a writer and director who
-                  crafts stories that make audiences talk—and you want an ambitious filmmaker to
-                  build great movies with—you’ve found the right person.
+                  crafts stories that make audiences talk, and you want an ambitious filmmaker to
+                  build great movies with, you’ve found the right person.
                 </p>
 
                 <div className="who-actions gsap-text">
                   <Magnet padding={40} magnetStrength={0.35}>
                     <a className="btn-primary" href="#contact">
-                      Hire Rajaganapathy ↗
+                      Work With Me ↗
                     </a>
                   </Magnet>
                   <a
@@ -505,7 +527,7 @@ export default function HomePage() {
                 <figure className="who-bento-card">
                   <img
                     src="./images/portraits/iconic.webp"
-                    alt="Rajaganapathy — Director Portrait"
+                    alt="Rajaganapathy Director Portrait"
                     loading="lazy"
                   />
                   <figcaption className="who-bento-cap">Director · Chennai</figcaption>
@@ -521,31 +543,37 @@ export default function HomePage() {
                 <figure className="who-bento-card">
                   <img
                     src="./images/portraits/director.webp"
-                    alt="Rajaganapathy — On Set"
+                    alt="Rajaganapathy on set"
                     loading="lazy"
                   />
-                  <figcaption className="who-bento-cap">On Set · Tamil Cinema</figcaption>
                 </figure>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SCENE 5: PUBLIC REACTION (Review.mp4 with Iconify Controls) */}
-        <section className="scene-review" id="reviews" aria-label="Public Reaction">
+        {/* SCENE 5: WHAT THE WRITER SAID (S. Ramakrishnan Reel + Headline Above Video) */}
+        <section className="scene-review" id="reviews" aria-label="What the Writer Said">
           <div className="wrap">
+            <div className="review-head-top">
+              <p className="muted-dark gsap-text" style={{ margin: '0 0 8px' }}>
+                INSPIRED BY HIS SHORT NOVEL · S. RAMAKRISHNAN
+              </p>
+              <h2 className="display-lg gsap-text">WHAT THE WRITER SAID</h2>
+            </div>
+
             <div className="review-grid">
               <ReviewPlayerCard />
 
               <div>
-                <p className="muted-dark gsap-text" style={{ margin: '0 0 8px' }}>
-                  PUBLIC REACTION
+                <p className="copy-narrow gsap-text" style={{ margin: '0 0 14px' }}>
+                  <em>Soorai</em> was inspired by a short novel by acclaimed Tamil writer{' '}
+                  <strong>S. Ramakrishnan</strong>. Watch what the writer himself said about the
+                  adaptation, its tension, and how it connected with audiences.
                 </p>
-                <h2 className="display-lg gsap-text">WHAT PEOPLE SAID</h2>
-                <p className="copy-narrow gsap-text" style={{ margin: '14px 0 18px' }}>
-                  Strangers didn’t just watch <em>Soorai</em>—they shared it{' '}
-                  <strong>6.8M+ times</strong> and left <strong>555K+ likes</strong> because the
-                  ending hit home.
+                <p className="copy-narrow gsap-text" style={{ margin: '0 0 22px', opacity: 0.8 }}>
+                  Across Instagram Reels, the film crossed <strong>6.8M+ views</strong> and{' '}
+                  <strong>555K+ likes</strong> through pure audience word of mouth.
                 </p>
                 <a
                   className="btn-primary-light"
@@ -574,7 +602,7 @@ export default function HomePage() {
                   className="muted"
                   style={{ margin: '0 0 4px', fontSize: '0.76rem', letterSpacing: '0.12em' }}
                 >
-                  CONTACT
+                  DIRECT LINE
                 </p>
                 <a className="footer-phone" href={PERSON.phoneHref}>
                   {PERSON.phoneDisplay}
@@ -583,25 +611,7 @@ export default function HomePage() {
 
               <div className="retro-icon-row">
                 <a
-                  className="retro-icon-btn"
-                  href={WHATSAPP_DIRECT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                >
-                  <Icon icon="mdi:whatsapp" width={20} height={20} />
-                  <span>WhatsApp</span>
-                </a>
-                <a
-                  className="retro-icon-btn"
-                  href={`mailto:${PERSON.email}`}
-                  aria-label="Email Rajaganapathy"
-                >
-                  <Icon icon="mdi:email-outline" width={20} height={20} />
-                  <span>{PERSON.email}</span>
-                </a>
-                <a
-                  className="retro-icon-btn"
+                  className="retro-icon-btn is-ig"
                   href={PERSON.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -611,41 +621,48 @@ export default function HomePage() {
                   <span>Instagram</span>
                 </a>
                 <a
-                  className="retro-icon-btn"
-                  href={MAIN_FILM.youtubeUrl}
+                  className="retro-icon-btn is-wa"
+                  href={WHATSAPP_DIRECT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="YouTube"
+                  aria-label="WhatsApp"
                 >
-                  <Icon icon="mdi:youtube" width={20} height={20} />
-                  <span>YouTube</span>
+                  <Icon icon="mdi:whatsapp" width={20} height={20} />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  className="retro-icon-btn is-mail"
+                  href={`mailto:${PERSON.email}`}
+                  aria-label="Email Rajaganapathy"
+                >
+                  <Icon icon="mdi:email-outline" width={20} height={20} />
+                  <span>Email</span>
                 </a>
               </div>
             </div>
 
             <div className="footer-bottom">
-              <span>RAJAGANAPATHY · TAMIL FILMMAKER</span>
-              <span>CHENNAI, INDIA</span>
+              <span>RAJAGANAPATHY · WRITER &amp; DIRECTOR</span>
+              <span>TRICHY · CHENNAI</span>
             </div>
           </div>
         </footer>
       </main>
 
-      {/* Sticky Mobile Call / WhatsApp Bar */}
+      {/* Sticky Mobile WhatsApp & Email Bar */}
       <div className="sticky-mobile-bar" id="sticky-bar" aria-label="Quick contact">
-        <a className="btn-outline" href={PERSON.phoneHref} style={{ minHeight: '48px' }}>
-          <Icon icon="mdi:phone" width={18} height={18} />
-          <span>Call</span>
-        </a>
         <a
-          className="btn-primary"
+          className="sticky-btn-wa"
           href={WHATSAPP_DIRECT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ minHeight: '48px' }}
         >
-          <Icon icon="mdi:whatsapp" width={18} height={18} />
+          <Icon icon="mdi:whatsapp" width={19} height={19} />
           <span>WhatsApp</span>
+        </a>
+        <a className="sticky-btn-mail" href={`mailto:${PERSON.email}`}>
+          <Icon icon="mdi:email-outline" width={19} height={19} />
+          <span>Email</span>
         </a>
       </div>
     </>
