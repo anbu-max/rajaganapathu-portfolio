@@ -467,6 +467,12 @@ export default function HomePage() {
                   </div>
                 </div>
 
+                <p className="who-producer-callout gsap-text">
+                  <strong>To Producers:</strong> If you’re looking for a writer and director who
+                  crafts stories that make audiences talk—and you want an ambitious filmmaker to
+                  build great movies with—you’ve found the right person.
+                </p>
+
                 <div className="who-actions gsap-text">
                   <Magnet padding={40} magnetStrength={0.35}>
                     <a className="btn-primary" href="#contact">

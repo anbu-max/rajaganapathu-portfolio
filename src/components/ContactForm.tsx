@@ -58,8 +58,9 @@ export default function ContactForm() {
           LET’S TALK STORY
         </h3>
         <p className="copy-narrow" style={{ margin: '8px 0 0', fontSize: '0.95rem', color: 'var(--ink-muted)' }}>
-          Open to talk about direction, writing, and working as an assistant director. Tell me what
-          you’re building—no pitch is too early.
+          Writer &amp; Director — open to talk about directing a movie, writing stories that make
+          audiences talk, or working as an assistant director. Looking to produce great cinema with
+          an ambitious filmmaker? You’ve found the right person.
         </p>
       </div>
 
